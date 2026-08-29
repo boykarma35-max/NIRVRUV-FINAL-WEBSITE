@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform, Variants } from "framer-motion";
 import { useRef } from "react";
-import LaptopScroll from "./components/LaptopScroll";
+import DissectingLogo from "./components/DissectingLogo";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 40 },
@@ -94,7 +94,7 @@ export default function HomePage() {
 
       <div className="relative isolate">
         {/* HERO */}
-        <LaptopScroll />
+        <DissectingLogo />
 
         {/* SECTION 1: Value Props */}
         <Section className="border-t border-zinc-800/80">
