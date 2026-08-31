@@ -17,7 +17,7 @@ class DevelopmentConfig(Config):
     
     db_url = os.getenv(
         'DATABASE_URL',
-        'mysql+mysqlconnector://root:password@localhost:3306/nirvruv_db'
+        'mysql+mysqlconnector://root:password@localhost:3306/nirai_db'
     )
     if db_url and 'aivencloud' in db_url:
         db_url = db_url.replace('mysql+mysqlconnector://', 'mysql+pymysql://')

@@ -1,4 +1,4 @@
-# Nirvruv Backend - SIMPLE SETUP GUIDE
+# Nirai Backend - SIMPLE SETUP GUIDE
 
 ## 🚀 QUICK START (3 Easy Steps)
 
@@ -8,7 +8,7 @@ Double-click `setup.bat` file in the backend folder.
 ### Step 2: Set Up Database
 1. Open MySQL Workbench (or command line)
 2. Connect to your MySQL server
-3. Run this command: `CREATE DATABASE nirvruv_db;`
+3. Run this command: `CREATE DATABASE nirai_db;`
 4. Open the `.env` file and change `your_password` to your actual MySQL password
 
 ### Step 3: Start Server
@@ -35,12 +35,12 @@ You need these installed:
 1. Open MySQL Workbench
 2. Connect to your local MySQL server
 3. Click "Create a new schema" (database)
-4. Name it: `nirvruv_db`
+4. Name it: `nirai_db`
 5. Click "Apply"
 
 ### Step 4: Configure Password
 1. Open the `.env` file in the backend folder
-2. Find this line: `DATABASE_URL=mysql+mysqlconnector://root:your_password@localhost:3306/nirvruv_db`
+2. Find this line: `DATABASE_URL=mysql+mysqlconnector://root:your_password@localhost:3306/nirai_db`
 3. Replace `your_password` with your actual MySQL root password
 4. Save the file
 
@@ -110,7 +110,7 @@ backend/
 ### "MySQL connection failed"
 - Make sure MySQL server is running
 - Check your password in `.env` file
-- Make sure database `nirvruv_db` exists
+- Make sure database `nirai_db` exists
 
 ### "Port 5000 already in use"
 - Close other applications using port 5000

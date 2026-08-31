@@ -1,6 +1,6 @@
 @echo off
 echo ========================================
-echo    NIRVRUV BACKEND SETUP SCRIPT
+echo    NIRAI BACKEND SETUP SCRIPT
 echo ========================================
 echo.
 
@@ -33,7 +33,7 @@ echo IMPORTANT: Make sure MySQL is running and you have created the database!
 echo.
 echo You need to:
 echo 1. Open MySQL Workbench or command line
-echo 2. Run: CREATE DATABASE nirvruv_db;
+echo 2. Run: CREATE DATABASE nirai_db;
 echo 3. Update the .env file with your MySQL password
 echo.
 
@@ -49,7 +49,7 @@ echo ========================================
 echo.
 echo Next steps:
 echo 1. Edit the .env file with your MySQL password
-echo 2. Create the database in MySQL: CREATE DATABASE nirvruv_db;
+echo 2. Create the database in MySQL: CREATE DATABASE nirai_db;
 echo 3. Run the server: c:/python314/python.exe run.py
 echo.
 echo Your API will be at: http://localhost:5000
