@@ -76,7 +76,7 @@ export default function HeroScroll() {
           className="relative z-10 w-full max-w-5xl mx-auto px-6 text-center"
         >
           <div className="text-sm md:text-base uppercase tracking-[0.4em] text-blue-400 font-semibold mb-6">
-            NIRVRUV
+            NIRAI
           </div>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white drop-shadow-2xl">
             Where Brands Become <br className="hidden sm:block" />
@@ -90,7 +90,7 @@ export default function HeroScroll() {
           </div>
 
           <p className="mt-8 text-zinc-400 leading-relaxed text-sm sm:text-lg max-w-2xl mx-auto">
-            Nirvruv is a strategic marketing and AI systems firm designed
+            Nirai is a strategic marketing and AI systems firm designed
             for businesses that intend to grow with precision. We do not
             experiment with growth. We design it, structure it, and automate
             it.

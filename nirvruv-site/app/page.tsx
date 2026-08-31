@@ -58,7 +58,7 @@ export default function HomePage() {
       <nav className="sticky top-0 z-30 backdrop-blur-xl bg-black/70 border-b border-zinc-800/80">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="text-xs font-semibold tracking-[0.3em] text-zinc-300 uppercase hover:text-white transition-colors">
-            NIRVRUV
+            NIRAI
           </Link>
           <div className="hidden md:flex items-center gap-6 text-xs text-zinc-300">
             <Link href="/services" className="hover:text-white transition-colors">
@@ -263,7 +263,7 @@ export default function HomePage() {
                 Our Methodology: Engineered for Unprecedented Growth
               </h2>
               <p className="mt-4 text-zinc-400 text-sm sm:text-base">
-                At NIRVRUV, we don’t just run campaigns; we build fully automated, data-driven ecosystems designed to scale. We treat your brand’s metrics with absolute precision, stripping away the guesswork and replacing it with predictive analytics, high-impact visual storytelling, and advanced AI systems.
+                At NIRAI, we don’t just run campaigns; we build fully automated, data-driven ecosystems designed to scale. We treat your brand’s metrics with absolute precision, stripping away the guesswork and replacing it with predictive analytics, high-impact visual storytelling, and advanced AI systems.
               </p>
               <p className="mt-4 text-zinc-400 text-sm sm:text-base">
                 Here is exactly how we transform your brand’s architecture to dominate the digital landscape.
@@ -331,7 +331,7 @@ export default function HomePage() {
             <div className="mt-16 text-center max-w-3xl mx-auto">
               <p className="text-zinc-300 text-lg font-medium leading-relaxed">
                 Ready to bypass the traditional learning curve and automate your brand's evolution? <br className="hidden sm:block" />
-                Partner with NIRVRUV and let the data drive your next breakthrough.
+                Partner with NIRAI and let the data drive your next breakthrough.
               </p>
             </div>
           </div>

@@ -40,7 +40,7 @@ export default function DissectingLogo() {
           className="absolute inset-0 flex flex-col items-center justify-center z-0 px-6 sm:px-12 text-center"
         >
           <div className="text-xs sm:text-base uppercase tracking-[0.4em] text-blue-400 font-semibold mb-4 sm:mb-6">
-            NIRVRUV
+            NIRAI
           </div>
           <h1 className="text-3xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white drop-shadow-2xl">
             Where Brands Become <br className="hidden sm:block" />
@@ -54,7 +54,7 @@ export default function DissectingLogo() {
           </div>
 
           <p className="mt-4 sm:mt-8 text-zinc-400 leading-relaxed text-xs sm:text-lg max-w-2xl mx-auto hidden sm:block">
-            Nirvruv is a strategic marketing and AI systems firm designed for businesses that intend to grow with precision.
+            Nirai is a strategic marketing and AI systems firm designed for businesses that intend to grow with precision.
           </p>
           
           <div className="mt-8 flex flex-wrap justify-center gap-4 sm:gap-6 pointer-events-auto">
