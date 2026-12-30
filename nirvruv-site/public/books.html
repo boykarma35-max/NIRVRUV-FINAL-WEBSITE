@@ -2,258 +2,168 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Nirai – Books</title>
+    <title>NIRAI — Books</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Tailwind via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-          "Segoe UI", sans-serif;
-        color: #f9fafb;
-        background-image: radial-gradient(
-          circle at top,
-          #020617,
-          #020617 25%,
-          #020617 40%,
-          #020617 60%,
-          #0b1120 80%,
-          #0f172a 100%
-        );
-        background-attachment: fixed;
-      }
-      .bg-glow {
-        pointer-events: none;
-        position: fixed;
-        inset: 0;
-        opacity: 0.7;
-        z-index: -10;
-      }
-      .bg-glow::before,
-      .bg-glow::after {
-        content: "";
-        position: absolute;
-        border-radius: 9999px;
-        filter: blur(60px);
-      }
-      .bg-glow::before {
-        top: -10rem;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 40rem;
-        height: 24rem;
-        background: rgba(37, 99, 235, 0.4);
-      }
-      .bg-glow::after {
-        right: -4rem;
-        bottom: -4rem;
-        width: 20rem;
-        height: 20rem;
-        background: rgba(56, 189, 248, 0.3);
-      }
-      .btn-press {
-        transition: transform 0.12s ease-out, opacity 0.12s ease-out,
-          box-shadow 0.2s ease-out, background-color 0.2s ease-out,
-          border-color 0.2s ease-out;
-      }
-      .btn-press:hover {
-        transform: translateY(-1px) scale(1.03);
-      }
-      .btn-press:active {
-        transform: translateY(0) scale(0.96);
-        opacity: 0.85;
-      }
-    </style>
+    <link rel="stylesheet" href="/nirai.css" />
   </head>
   <body>
-    <div class="bg-glow"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- NAV (links to other pages) -->
-    <header
-      class="sticky top-0 z-30 backdrop-blur-xl bg-black/70 border-b border-zinc-800/80"
-    >
-      <div
-        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
-      >
-        <a
-          href="/"
-          class="text-xs font-semibold tracking-[0.3em] text-zinc-300 uppercase"
-        >
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-[#080A0F]/85">
+      <div class="max-w-[1280px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+        <a href="/" class="font-mono-tech text-xs font-medium tracking-[0.3em] text-[#EDF1F5] uppercase">
           NIRAI
         </a>
-        <nav class="hidden md:flex items-center gap-6 text-xs text-zinc-300">
-          <a href="/services" class="hover:text-white transition-colors"
-            >Services</a
-          >
-          <a href="/automations" class="hover:text-white transition-colors"
-            >Automations</a
-          >
-          <a href="/clients" class="hover:text-white transition-colors"
-            >Our Clients</a
-          >
-          <a href="/marketing" class="hover:text-white transition-colors"
-            >Marketing</a
-          >
-          <a href="youtube.html" class="hover:text-white transition-colors"
-            >YouTube Growth</a
-          >
-          <a href="/courses" class="hover:text-white transition-colors"
-            >Courses</a
-          >
-          <a href="/books" class="text-white">Books</a>
-          <a href="/about" class="hover:text-white transition-colors"
-            >About Us</a
-          >
-          <a href="/contact" class="hover:text-white transition-colors"
-            >Contact</a
-          >
+        <nav class="hidden lg:flex items-center gap-8 text-xs text-[#9AA6B6]">
+          <a href="/services" class="hover:text-[#EDF1F5] transition-colors">Services</a>
+          <a href="/automations" class="hover:text-[#EDF1F5] transition-colors">Automations</a>
+          <a href="/clients" class="hover:text-[#EDF1F5] transition-colors">Clients</a>
+          <a href="/marketing" class="hover:text-[#EDF1F5] transition-colors">Marketing</a>
+          <a href="/youtube-growth" class="hover:text-[#EDF1F5] transition-colors">YouTube</a>
+          <a href="/courses" class="hover:text-[#EDF1F5] transition-colors">Courses</a>
+          <a href="/books" class="text-[#EDF1F5] font-medium">Books</a>
+          <a href="/about" class="hover:text-[#EDF1F5] transition-colors">About</a>
+          <a href="/contact" class="rounded-[2px] bg-[#E5944E] text-[#080A0F] px-4 py-2 font-medium hover:bg-[#F0A35E] transition-colors">Contact</a>
         </nav>
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" class="lg:hidden font-mono-tech text-xs uppercase tracking-[0.2em] text-[#EDF1F5]">
+          Menu
+        </button>
+      </div>
+      <div id="mobileMenuDrawer" class="hidden lg:hidden bg-[#0E131B] px-6 py-6 flex flex-col gap-4 text-sm text-[#9AA6B6]">
+        <a href="/services" class="hover:text-[#EDF1F5]">Services</a>
+        <a href="/automations" class="hover:text-[#EDF1F5]">Automations</a>
+        <a href="/clients" class="hover:text-[#EDF1F5]">Clients</a>
+        <a href="/marketing" class="hover:text-[#EDF1F5]">Marketing</a>
+        <a href="/youtube-growth" class="hover:text-[#EDF1F5]">YouTube</a>
+        <a href="/courses" class="hover:text-[#EDF1F5]">Courses</a>
+        <a href="/books" class="text-[#EDF1F5] font-medium">Books</a>
+        <a href="/about" class="hover:text-[#EDF1F5]">About</a>
+        <a href="/contact" class="mt-2 inline-flex w-fit items-center gap-2 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-5 py-2.5 text-sm font-medium">Contact Us</a>
       </div>
     </header>
 
-    <main class="min-h-screen text-white">
-      <!-- Hero -->
-      <section class="border-b border-zinc-800/80">
-        <div
-          class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-16 text-center space-y-6"
-        >
-          <p
-            class="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.25em]"
-          >
-            Books
-          </p>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold">
-            Playbooks for engineered growth.
-          </h1>
-          <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto">
-            Nirai books distill our systems for marketing, YouTube scale, and
-            AI automation into clear, repeatable frameworks. Each title is
-            written to be implemented, not just highlighted.
-          </p>
-          <div class="flex flex-wrap justify-center gap-4 pt-4">
-            <a href="/">
-              <button
-                class="btn-press rounded-full bg-white text-black px-6 py-3 text-sm font-medium shadow-sm"
-              >
-                Back to home
-              </button>
-            </a>
-            <a href="/contact">
-              <button
-                class="btn-press rounded-full border border-zinc-700/80 px-6 py-3 text-sm font-medium text-zinc-100 bg-zinc-950/40 backdrop-blur-sm hover:border-zinc-400"
-              >
-                Talk about publishing
-              </button>
-            </a>
+    <main>
+      <!-- HERO: Left-Aligned Editorial (Not Centered) -->
+      <section class="py-24 md:py-36 bg-[#080A0F] fade-section visible">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          <div class="lg:col-span-8">
+            <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#22C3E6]">
+              Books
+            </p>
+            <h1 class="mt-5 text-[clamp(2.75rem,5.8vw,5rem)] font-medium leading-[1.0] tracking-[-0.035em] text-[#EDF1F5]">
+              Playbooks for engineered growth.
+            </h1>
+          </div>
+
+          <div class="lg:col-span-4 space-y-6">
+            <p class="text-base leading-relaxed text-[#9AA6B6]">
+              Nirai books distill our systems for marketing, YouTube scale, and AI automation into clear, repeatable frameworks written to be implemented.
+            </p>
+            <div class="flex flex-wrap items-center gap-7">
+              <a href="/contact" class="inline-flex items-center gap-3 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-7 py-3.5 text-sm font-medium hover:bg-[#F0A35E] transition-colors">
+                <span>Talk about publishing</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+              </a>
+              <a href="/" class="inline-flex items-center gap-2 text-sm text-[#9AA6B6] hover:text-[#EDF1F5] transition-colors">
+                <span>Back to home</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Books grid (placeholder content) -->
-      <section class="border-b border-zinc-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-          <div class="grid gap-8 md:grid-cols-3">
-            <article
-              class="rounded-3xl border border-zinc-800/80 bg-black/40 p-6 flex flex-col justify-between"
-            >
-              <div>
-                <p
-                  class="text-[11px] font-semibold text-blue-400 uppercase tracking-[0.25em]"
-                >
-                  TITLE 01
-                </p>
-                <h2 class="mt-3 text-lg font-semibold text-zinc-100">
-                  The Infrastructure Brand
-                </h2>
-                <p class="mt-3 text-sm text-zinc-400">
-                  How to design a brand that behaves like a system—embedded into
-                  offers, operations, and decision‑making instead of campaigns.
-                </p>
-              </div>
-              <div class="mt-5 text-xs text-zinc-500">
-                ~180 pages · Strategy / Positioning
-              </div>
-            </article>
+      <!-- PUBLICATION CATALOG: Open Editorial Ledger (No Cards) -->
+      <section class="py-24 md:py-32 bg-[#0E131B] fade-section">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 divide-y divide-white/[0.08]">
+          <article class="pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline">
+            <div class="lg:col-span-2">
+              <p class="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#E5944E]">Title 01</p>
+            </div>
+            <div class="lg:col-span-4">
+              <h2 class="text-2xl sm:text-3xl font-medium text-[#EDF1F5]">The Infrastructure Brand</h2>
+              <p class="mt-3 font-mono-tech text-xs text-[#6C7889] uppercase">~180 pages / Strategy &amp; Positioning</p>
+            </div>
+            <div class="lg:col-span-6">
+              <p class="text-base leading-relaxed text-[#9AA6B6]">
+                How to design a brand that behaves like a system—embedded into offers, operations, and decision-making instead of isolated campaigns.
+              </p>
+            </div>
+          </article>
 
-            <article
-              class="rounded-3xl border border-zinc-800/80 bg-black/40 p-6 flex flex-col justify-between"
-            >
-              <div>
-                <p
-                  class="text-[11px] font-semibold text-emerald-400 uppercase tracking-[0.25em]"
-                >
-                  TITLE 02
-                </p>
-                <h2 class="mt-3 text-lg font-semibold text-zinc-100">
-                  YouTube as a System
-                </h2>
-                <p class="mt-3 text-sm text-zinc-400">
-                  A practical guide to turning YouTube into a predictable growth
-                  engine—from research and scripting to thumbnails, retention,
-                  and monetization.
-                </p>
-              </div>
-              <div class="mt-5 text-xs text-zinc-500">
-                ~220 pages · YouTube / Growth
-              </div>
-            </article>
+          <article class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline">
+            <div class="lg:col-span-2">
+              <p class="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#22C3E6]">Title 02</p>
+            </div>
+            <div class="lg:col-span-4">
+              <h2 class="text-2xl sm:text-3xl font-medium text-[#EDF1F5]">YouTube as a System</h2>
+              <p class="mt-3 font-mono-tech text-xs text-[#6C7889] uppercase">~220 pages / YouTube &amp; Growth</p>
+            </div>
+            <div class="lg:col-span-6">
+              <p class="text-base leading-relaxed text-[#9AA6B6]">
+                A practical guide to turning YouTube into a predictable growth engine—from research and scripting to thumbnails, retention, and monetization.
+              </p>
+            </div>
+          </article>
 
-            <article
-              class="rounded-3xl border border-zinc-800/80 bg-black/40 p-6 flex flex-col justify-between"
-            >
-              <div>
-                <p
-                  class="text-[11px] font-semibold text-sky-400 uppercase tracking-[0.25em]"
-                >
-                  TITLE 03
-                </p>
-                <h2 class="mt-3 text-lg font-semibold text-zinc-100">
-                  AI Agents for Revenue Teams
-                </h2>
-                <p class="mt-3 text-sm text-zinc-400">
-                  Templates and blueprints for deploying AI agents across
-                  marketing and sales workflows without breaking your pipeline
-                  or brand.
-                </p>
-              </div>
-              <div class="mt-5 text-xs text-zinc-500">
-                ~160 pages · AI / Automation
-              </div>
-            </article>
-          </div>
+          <article class="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-baseline">
+            <div class="lg:col-span-2">
+              <p class="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#9AA6B6]">Title 03</p>
+            </div>
+            <div class="lg:col-span-4">
+              <h2 class="text-2xl sm:text-3xl font-medium text-[#EDF1F5]">AI Agents for Revenue Teams</h2>
+              <p class="mt-3 font-mono-tech text-xs text-[#6C7889] uppercase">~160 pages / AI &amp; Automation</p>
+            </div>
+            <div class="lg:col-span-6">
+              <p class="text-base leading-relaxed text-[#9AA6B6]">
+                Templates and blueprints for deploying AI agents across marketing and sales workflows without breaking your pipeline or brand.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 
       <!-- CTA -->
-      <section class="border-t border-zinc-800/80">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center">
-          <h2 class="text-2xl sm:text-3xl font-semibold">
-            Want a book tailored to your market?
-          </h2>
-          <p class="mt-4 text-sm sm:text-base text-zinc-400">
-            We collaborate with teams who want to turn their internal playbooks
-            into focused, publishable assets.
-          </p>
-          <div class="mt-8 flex justify-center gap-4">
-            <a href="/contact">
-              <button
-                class="btn-press rounded-full bg-white text-black px-6 py-3 text-sm font-medium shadow-sm"
-              >
-                Contact us
-              </button>
+      <section class="py-24 md:py-32 bg-[#080A0F] fade-section">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div class="lg:col-span-8">
+            <h2 class="text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#EDF1F5]">
+              Want a playbook tailored to your market?
+            </h2>
+            <p class="mt-5 text-base sm:text-lg text-[#9AA6B6] max-w-xl">
+              We collaborate with teams who want to turn their internal systems into focused, publishable assets.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-wrap items-center gap-7 lg:justify-end">
+            <a href="/contact" class="inline-flex items-center gap-3 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-7 py-3.5 text-sm font-medium hover:bg-[#F0A35E] transition-colors">
+              <span>Contact us</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+              </svg>
             </a>
-            <a href="/courses">
-              <button
-                class="btn-press rounded-full border border-zinc-700/80 px-6 py-3 text-sm font-medium text-zinc-100 bg-zinc-950/40 backdrop-blur-sm hover:border-zinc-400"
-              >
-                View courses
-              </button>
+            <a href="/courses" class="inline-flex items-center gap-2 text-sm text-[#9AA6B6] hover:text-[#EDF1F5] transition-colors">
+              <span>View courses</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+              </svg>
             </a>
           </div>
         </div>
       </section>
     </main>
+
+    <footer class="bg-[#080A0F] border-t border-white/[0.08] py-10">
+      <div class="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6C7889]">
+        <span class="font-mono-tech tracking-[0.3em] text-[#EDF1F5] uppercase">NIRAI</span>
+        <span>Elevate, Integrate and Authenticate</span>
+      </div>
+    </footer>
+
+    <script src="/nirai.js"></script>
   </body>
 </html>

@@ -2,242 +2,196 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Nirai – AI Automations & Agents</title>
+    <title>NIRAI — AI Automations &amp; Agents</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-        color: #f9fafb;
-        background-image: radial-gradient(
-          circle at top,
-          #020617,
-          #020617 25%,
-          #020617 40%,
-          #020617 60%,
-          #0b1120 80%,
-          #0f172a 100%
-        );
-        background-attachment: fixed;
-      }
-
-      .bg-glow {
-        pointer-events: none;
-        position: fixed;
-        inset: 0;
-        opacity: 0.7;
-        z-index: -10;
-      }
-      .bg-glow::before,
-      .bg-glow::after {
-        content: "";
-        position: absolute;
-        border-radius: 9999px;
-        filter: blur(60px);
-      }
-      .bg-glow::before {
-        top: -10rem;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 40rem;
-        height: 24rem;
-        background: rgba(37, 99, 235, 0.4);
-      }
-      .bg-glow::after {
-        right: -4rem;
-        bottom: -4rem;
-        width: 20rem;
-        height: 20rem;
-        background: rgba(56, 189, 248, 0.3);
-      }
-
-      .fade-section {
-        opacity: 0;
-        transform: translateY(40px);
-        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-      }
-      .fade-section.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .btn-press {
-        transition: transform 0.12s ease-out, opacity 0.12s ease-out, box-shadow 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out;
-      }
-      .btn-press:hover {
-        transform: translateY(-1px) scale(1.03);
-      }
-      .btn-press:active {
-        transform: translateY(0) scale(0.96);
-        opacity: 0.85;
-      }
-
-      @media (max-width: 768px) {
-        .nav-scroll {
-          overflow-x: auto;
-
-        }
-        .nav-scroll::-webkit-scrollbar {
-          display: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="/nirai.css" />
   </head>
   <body>
-    <div class="bg-glow"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
 
-    <header class="sticky top-0 z-30 backdrop-blur-xl bg-black/70 border-b border-zinc-800/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <a href="/" class="text-xs font-semibold tracking-[0.3em] text-zinc-300 uppercase">
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-[#080A0F]/85">
+      <div class="max-w-[1280px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+        <a href="/" class="font-mono-tech text-xs font-medium tracking-[0.3em] text-[#EDF1F5] uppercase">
           NIRAI
         </a>
-        <nav class="nav-scroll hidden md:flex items-center gap-6 text-xs text-zinc-300">
-          <a href="/" class="hover:text-white transition-colors">Home</a>
-          <a href="/services" class="hover:text-white transition-colors">Services</a>
-          <a href="/automations" class="text-white">Automations</a>
-          <a href="/clients" class="hover:text-white transition-colors">Clients</a>
-          <a href="/about" class="hover:text-white transition-colors">About Us</a>
-          <a href="/marketing" class="hover:text-white transition-colors">Marketing</a>
-          <a href="/youtube-growth" class="hover:text-white transition-colors">YouTube Growth</a>
-          <a href="/courses" class="hover:text-white transition-colors">Courses</a>
-          <a href="/books" class="hover:text-white transition-colors">Books</a>
-          <a href="/contact" class="hover:text-white transition-colors">Contact Us</a>
+        <nav class="hidden lg:flex items-center gap-8 text-xs text-[#9AA6B6]">
+          <a href="/services" class="hover:text-[#EDF1F5] transition-colors">Services</a>
+          <a href="/automations" class="text-[#EDF1F5] font-medium">Automations</a>
+          <a href="/clients" class="hover:text-[#EDF1F5] transition-colors">Clients</a>
+          <a href="/marketing" class="hover:text-[#EDF1F5] transition-colors">Marketing</a>
+          <a href="/youtube-growth" class="hover:text-[#EDF1F5] transition-colors">YouTube</a>
+          <a href="/courses" class="hover:text-[#EDF1F5] transition-colors">Courses</a>
+          <a href="/books" class="hover:text-[#EDF1F5] transition-colors">Books</a>
+          <a href="/about" class="hover:text-[#EDF1F5] transition-colors">About</a>
+          <a href="/contact" class="rounded-[2px] bg-[#E5944E] text-[#080A0F] px-4 py-2 font-medium hover:bg-[#F0A35E] transition-colors">Contact</a>
         </nav>
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" class="lg:hidden font-mono-tech text-xs uppercase tracking-[0.2em] text-[#EDF1F5]">
+          Menu
+        </button>
+      </div>
+      <div id="mobileMenuDrawer" class="hidden lg:hidden bg-[#0E131B] px-6 py-6 flex flex-col gap-4 text-sm text-[#9AA6B6]">
+        <a href="/services" class="hover:text-[#EDF1F5]">Services</a>
+        <a href="/automations" class="text-[#EDF1F5] font-medium">Automations</a>
+        <a href="/clients" class="hover:text-[#EDF1F5]">Clients</a>
+        <a href="/marketing" class="hover:text-[#EDF1F5]">Marketing</a>
+        <a href="/youtube-growth" class="hover:text-[#EDF1F5]">YouTube</a>
+        <a href="/courses" class="hover:text-[#EDF1F5]">Courses</a>
+        <a href="/books" class="hover:text-[#EDF1F5]">Books</a>
+        <a href="/about" class="hover:text-[#EDF1F5]">About</a>
+        <a href="/contact" class="mt-2 inline-flex w-fit items-center gap-2 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-5 py-2.5 text-sm font-medium">Contact Us</a>
       </div>
     </header>
 
-    <main class="min-h-screen text-white">
-      <!-- HERO -->
-      <section class="overflow-hidden fade-section">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-16 lg:flex lg:items-center lg:gap-16">
-          <div class="max-w-3xl">
-            <p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.25em]">
+    <main>
+      <!-- HERO: Architectural Grid + Asymmetric 8/4 -->
+      <section class="py-24 md:py-36 bg-[#080A0F] grid-texture fade-section visible">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          <div class="lg:col-span-8">
+            <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#22C3E6]">
               AI Systems
             </p>
-            <h1 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight">
-              AI Agents Enforce Your System
+            <h1 class="mt-5 text-[clamp(2.75rem,5.8vw,5.25rem)] font-medium leading-[1.0] tracking-[-0.035em] text-[#EDF1F5]">
+              AI agents enforce your system.
             </h1>
-            <p class="mt-5 text-sm sm:text-base text-zinc-400 leading-relaxed">
-              At NIRAI, we don’t just deploy AI—we operationalize it. Our AI Agents are built to act as the autonomous enforcers of your business logic, seamlessly executing tasks that once required constant manual oversight.
+            <p class="mt-8 text-base sm:text-lg leading-relaxed text-[#9AA6B6] max-w-2xl">
+              At NIRAI, we don’t just deploy AI—we operationalize it. Our AI Agents act as autonomous enforcers of your business logic, executing tasks that once demanded constant manual oversight.
             </p>
-            <p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
-              Whether you are a B2B enterprise looking to streamline your sales pipeline or a consumer-facing brand scaling your customer experience, our agents are engineered to maintain absolute systemic control. They do not just assist; they govern, operate, and scale your digital infrastructure.
-            </p>
+          </div>
 
-            <div class="mt-8 flex flex-wrap gap-4">
-              <a href="/contact">
-                <button class="btn-press rounded-full bg-white text-black px-6 py-3 text-sm font-medium shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black">
-                  Deploy an Agent
-                </button>
+          <div class="lg:col-span-4 space-y-6">
+            <p class="text-sm sm:text-base leading-relaxed text-[#8D97A3]">
+              Whether scaling a B2B pipeline or a direct-to-consumer brand, our agents govern, operate, and protect systemic control.
+            </p>
+            <div class="flex flex-wrap items-center gap-7">
+              <a href="/contact" class="inline-flex items-center gap-3 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-7 py-3.5 text-sm font-medium hover:bg-[#F0A35E] transition-colors">
+                <span>Deploy an Agent</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
               </a>
-              <a href="/services">
-                <button class="btn-press rounded-full border border-zinc-700/80 px-6 py-3 text-sm font-medium text-zinc-100 bg-zinc-950/40 backdrop-blur-sm hover:border-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black">
-                  View all services
-                </button>
+              <a href="/services" class="inline-flex items-center gap-2 text-sm text-[#9AA6B6] hover:text-[#EDF1F5] transition-colors">
+                <span>All services</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- B2B & D2C -->
-      <section class="border-t border-zinc-800/80 fade-section">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-          <div class="grid gap-12 lg:grid-cols-2">
-            
-            <!-- B2B -->
-            <div>
-              <p class="text-[11px] font-semibold text-sky-400 uppercase tracking-[0.25em] mb-3">
-                For B2B Partnerships
-              </p>
-              <h2 class="text-2xl sm:text-3xl font-semibold mb-4">
-                Autonomous Infrastructure
-              </h2>
-              <p class="text-sm text-zinc-400 mb-6">
-                In the B2B sector, operational friction costs money. We deploy custom-trained AI Agents that integrate directly into your existing architecture, ensuring your Standard Operating Procedures (SOPs) are executed flawlessly at scale.
-              </p>
-              <ul class="space-y-6">
-                <li class="bg-black/40 border border-zinc-800/80 rounded-2xl p-5 shadow-sm transition hover:border-zinc-600/80">
-                  <h3 class="text-white font-medium text-sm mb-2">Automated Lead Qualification</h3>
-                  <p class="text-zinc-400 text-xs leading-relaxed">Our agents act as your uncompromising first line of engagement. They autonomously vet prospects, handle complex inquiries, and route high-ticket leads into your pipeline before a human ever steps in.</p>
-                </li>
-                <li class="bg-black/40 border border-zinc-800/80 rounded-2xl p-5 shadow-sm transition hover:border-zinc-600/80">
-                  <h3 class="text-white font-medium text-sm mb-2">Operational Governance</h3>
-                  <p class="text-zinc-400 text-xs leading-relaxed">From managing intricate outreach campaigns to overseeing backend data pipelines, our agents enforce your system's rules 24/7, ensuring your corporate engine runs without bottlenecking.</p>
-                </li>
-                <li class="bg-black/40 border border-zinc-800/80 rounded-2xl p-5 shadow-sm transition hover:border-zinc-600/80">
-                  <h3 class="text-white font-medium text-sm mb-2">Strategic Alliance Integration</h3>
-                  <p class="text-zinc-400 text-xs leading-relaxed">When partnering with NIRAI, our agents sync directly with your workflow. They provide real-time data parsing and ensure our joint growth initiatives are executed with algorithmic precision.</p>
-                </li>
-              </ul>
-            </div>
+      <!-- B2B & D2C: Open Dual-Column Spec Sheet (No Cards) -->
+      <section class="py-24 md:py-36 bg-[#0E131B] fade-section">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
+          <!-- B2B -->
+          <div>
+            <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#22C3E6]">
+              For B2B Partnerships
+            </p>
+            <h2 class="mt-4 text-[clamp(1.85rem,3.2vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#EDF1F5]">
+              Autonomous Infrastructure
+            </h2>
+            <p class="mt-5 text-base leading-relaxed text-[#9AA6B6]">
+              Operational friction costs money. We deploy custom-trained AI Agents directly into your architecture so Standard Operating Procedures execute at scale.
+            </p>
 
-            <!-- D2C -->
-            <div>
-              <p class="text-[11px] font-semibold text-purple-400 uppercase tracking-[0.25em] mb-3">
-                For Direct Customers
-              </p>
-              <h2 class="text-2xl sm:text-3xl font-semibold mb-4">
-                The 24/7 Conversion Catalyst
-              </h2>
-              <p class="text-sm text-zinc-400 mb-6">
-                For modern brands, response times dictate revenue. Our AI Agents enforce your brand’s standards at every single customer touchpoint, creating a frictionless buying environment that drives conversions and builds fierce loyalty.
-              </p>
-              <ul class="space-y-6">
-                <li class="bg-black/40 border border-zinc-800/80 rounded-2xl p-5 shadow-sm transition hover:border-zinc-600/80">
-                  <h3 class="text-white font-medium text-sm mb-2">Always-On Sales Architecture</h3>
-                  <p class="text-zinc-400 text-xs leading-relaxed">Your storefront never sleeps. Our agents guide customers through complex purchasing decisions in real-time, offering hyper-personalized recommendations and executing strategic upsells.</p>
-                </li>
-                <li class="bg-black/40 border border-zinc-800/80 rounded-2xl p-5 shadow-sm transition hover:border-zinc-600/80">
-                  <h3 class="text-white font-medium text-sm mb-2">Consistent Brand Enforcement</h3>
-                  <p class="text-zinc-400 text-xs leading-relaxed">We program our agents to master your exact brand voice. Whether a customer is interacting via Instagram DMs, YouTube comments, or your website, the messaging remains sharp, uniform, and inherently designed to convert.</p>
-                </li>
-                <li class="bg-black/40 border border-zinc-800/80 rounded-2xl p-5 shadow-sm transition hover:border-zinc-600/80">
-                  <h3 class="text-white font-medium text-sm mb-2">Frictionless Retention</h3>
-                  <p class="text-zinc-400 text-xs leading-relaxed">By instantly resolving customer inquiries and enforcing automated post-purchase sequences, our agents drastically reduce churn and increase the Lifetime Value (LTV) of every buyer.</p>
-                </li>
-              </ul>
+            <div class="mt-10 divide-y divide-white/[0.08]">
+              <div class="py-7">
+                <h3 class="text-lg font-medium text-[#EDF1F5]">Automated Lead Qualification</h3>
+                <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                  Agents act as an uncompromising first line of engagement—vetting prospects, handling complex inquiries, and routing high-ticket leads before human handoff.
+                </p>
+              </div>
+              <div class="py-7">
+                <h3 class="text-lg font-medium text-[#EDF1F5]">Operational Governance</h3>
+                <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                  From outreach orchestration to backend data pipelines, agents enforce system rules 24/7 so your corporate engine never bottlenecks.
+                </p>
+              </div>
+              <div class="py-7">
+                <h3 class="text-lg font-medium text-[#EDF1F5]">Strategic Alliance Integration</h3>
+                <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                  Agents sync directly with your workflow to parse live data and keep joint growth initiatives running with algorithmic precision.
+                </p>
+              </div>
             </div>
+          </div>
 
+          <!-- D2C -->
+          <div>
+            <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#E5944E]">
+              For Direct Customers
+            </p>
+            <h2 class="mt-4 text-[clamp(1.85rem,3.2vw,2.75rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#EDF1F5]">
+              The 24/7 Conversion Catalyst
+            </h2>
+            <p class="mt-5 text-base leading-relaxed text-[#9AA6B6]">
+              Response speed dictates revenue. Our AI Agents enforce brand standards at every touchpoint, creating a frictionless buying path that deepens loyalty.
+            </p>
+
+            <div class="mt-10 divide-y divide-white/[0.08]">
+              <div class="py-7">
+                <h3 class="text-lg font-medium text-[#EDF1F5]">Always-On Sales Architecture</h3>
+                <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                  Your storefront never sleeps. Agents guide buyers through purchase decisions in real time with personalized recommendations and strategic upsells.
+                </p>
+              </div>
+              <div class="py-7">
+                <h3 class="text-lg font-medium text-[#EDF1F5]">Consistent Brand Enforcement</h3>
+                <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                  Across Instagram DMs, YouTube comments, or web chat, every response preserves your exact brand voice and conversion intent.
+                </p>
+              </div>
+              <div class="py-7">
+                <h3 class="text-lg font-medium text-[#EDF1F5]">Frictionless Retention</h3>
+                <p class="mt-2 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                  Instant resolution of post-purchase questions and automated follow-up sequences reduce churn and lift buyer lifetime value.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ADVANTAGE CTA -->
-      <section class="border-t border-zinc-800/80 fade-section">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center">
-          <p class="text-[11px] font-semibold text-emerald-400 uppercase tracking-[0.25em] mb-3">
-            The NIRAI Advantage
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-semibold">
-            An unmanaged system is a failing system.
-          </h2>
-          <p class="mt-4 text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto">
-            Stop relying on manual oversight to scale your operations. Deploy NIRAI’s AI Agents to enforce your architecture, eliminate operational drag, and secure your competitive edge.
-          </p>
-          <div class="mt-8 flex justify-center gap-4">
-            <a href="/contact">
-              <button class="btn-press rounded-full bg-white text-black px-6 py-3 text-sm font-medium shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black">
-                Secure your edge
-              </button>
-            </a>
+      <!-- ADVANTAGE SPLIT WITH STUDIO PHOTOGRAPHY -->
+      <section class="py-24 md:py-36 bg-[#080A0F] fade-section">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-6">
+            <div class="aspect-[16/10] w-full overflow-hidden soft-elevation">
+              <img src="/images/studio-night.jpg" alt="Studio architectural bay illuminated at night" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#E5944E]">
+              The NIRAI Advantage
+            </p>
+            <h2 class="mt-5 text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#EDF1F5]">
+              An unmanaged system is a failing system.
+            </h2>
+            <p class="mt-6 text-base sm:text-lg leading-relaxed text-[#9AA6B6]">
+              Stop relying on manual oversight to scale operations. Deploy NIRAI’s AI Agents to enforce your architecture, eliminate drag, and secure your edge.
+            </p>
+            <div class="mt-10">
+              <a href="/contact" class="inline-flex items-center gap-3 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-8 py-4 text-sm font-medium hover:bg-[#F0A35E] transition-colors">
+                <span>Secure your edge</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add("visible");
-          });
-        },
-        { threshold: 0.25 }
-      );
-      document.querySelectorAll(".fade-section").forEach((el) => observer.observe(el));
-    </script>
+    <footer class="bg-[#080A0F] border-t border-white/[0.08] py-10">
+      <div class="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6C7889]">
+        <span class="font-mono-tech tracking-[0.3em] text-[#EDF1F5] uppercase">NIRAI</span>
+        <span>Elevate, Integrate and Authenticate</span>
+      </div>
+    </footer>
+
+    <script src="/nirai.js"></script>
   </body>
 </html>

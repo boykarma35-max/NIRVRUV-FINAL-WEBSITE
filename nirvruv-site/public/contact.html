@@ -1,209 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NIRAI — Contact Us</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/nirai.css" />
+  </head>
+  <body>
+    <div class="grain-overlay" aria-hidden="true"></div>
 
-<head>
-  <meta charset="UTF-8" />
-  <title>Nirai – Contact Us</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Segoe UI", sans-serif;
-      color: #f9fafb;
-      background-image: radial-gradient(circle at top,
-          #020617,
-          #020617 25%,
-          #020617 40%,
-          #020617 60%,
-          #0b1120 80%,
-          #0f172a 100%);
-      background-attachment: fixed;
-    }
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-[#080A0F]/85">
+      <div class="max-w-[1280px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+        <a href="/" class="font-mono-tech text-xs font-medium tracking-[0.3em] text-[#EDF1F5] uppercase">
+          NIRAI
+        </a>
+        <nav class="hidden lg:flex items-center gap-8 text-xs text-[#9AA6B6]">
+          <a href="/services" class="hover:text-[#EDF1F5] transition-colors">Services</a>
+          <a href="/automations" class="hover:text-[#EDF1F5] transition-colors">Automations</a>
+          <a href="/clients" class="hover:text-[#EDF1F5] transition-colors">Clients</a>
+          <a href="/marketing" class="hover:text-[#EDF1F5] transition-colors">Marketing</a>
+          <a href="/youtube-growth" class="hover:text-[#EDF1F5] transition-colors">YouTube</a>
+          <a href="/courses" class="hover:text-[#EDF1F5] transition-colors">Courses</a>
+          <a href="/books" class="hover:text-[#EDF1F5] transition-colors">Books</a>
+          <a href="/about" class="hover:text-[#EDF1F5] transition-colors">About</a>
+          <a href="/contact" class="rounded-[2px] bg-[#E5944E] text-[#080A0F] px-4 py-2 font-medium">Contact</a>
+        </nav>
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" class="lg:hidden font-mono-tech text-xs uppercase tracking-[0.2em] text-[#EDF1F5]">
+          Menu
+        </button>
+      </div>
+      <div id="mobileMenuDrawer" class="hidden lg:hidden bg-[#0E131B] px-6 py-6 flex flex-col gap-4 text-sm text-[#9AA6B6]">
+        <a href="/services" class="hover:text-[#EDF1F5]">Services</a>
+        <a href="/automations" class="hover:text-[#EDF1F5]">Automations</a>
+        <a href="/clients" class="hover:text-[#EDF1F5]">Clients</a>
+        <a href="/marketing" class="hover:text-[#EDF1F5]">Marketing</a>
+        <a href="/youtube-growth" class="hover:text-[#EDF1F5]">YouTube</a>
+        <a href="/courses" class="hover:text-[#EDF1F5]">Courses</a>
+        <a href="/books" class="hover:text-[#EDF1F5]">Books</a>
+        <a href="/about" class="hover:text-[#EDF1F5]">About</a>
+        <a href="/contact" class="mt-2 inline-flex w-fit items-center gap-2 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-5 py-2.5 text-sm font-medium">Contact Us</a>
+      </div>
+    </header>
 
-    .bg-glow {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      opacity: 0.7;
-      z-index: -10;
-    }
-
-    .bg-glow::before,
-    .bg-glow::after {
-      content: "";
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(60px);
-    }
-
-    .bg-glow::before {
-      top: -10rem;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 40rem;
-      height: 24rem;
-      background: rgba(37, 99, 235, 0.4);
-    }
-
-    .bg-glow::after {
-      right: -4rem;
-      bottom: -4rem;
-      width: 20rem;
-      height: 20rem;
-      background: rgba(56, 189, 248, 0.3);
-    }
-
-    .fade-section {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-    }
-
-    .fade-section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .btn-press {
-      transition: transform 0.12s ease-out, opacity 0.12s ease-out,
-        box-shadow 0.2s ease-out, background-color 0.2s ease-out,
-        border-color 0.2s ease-out;
-    }
-
-    .btn-press:hover {
-      transform: translateY(-1px) scale(1.03);
-    }
-
-    .btn-press:active {
-      transform: translateY(0) scale(0.96);
-      opacity: 0.85;
-    }
-
-    .field {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(39, 39, 42, 0.9);
-      border-radius: 14px;
-      padding: 12px 14px;
-      outline: none;
-    }
-
-    .field:focus {
-      border-color: rgba(59, 130, 246, 0.9);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
-    }
-
-    @media (max-width: 768px) {
-      .nav-scroll {
-        overflow-x: auto;
-        -ms-overflow-style: none;  /* IE and Edge */
-  /* Firefox */
-      }
-
-      .nav-scroll::-webkit-scrollbar {
-        display: none;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="bg-glow"></div>
-
-  <header class="sticky top-0 z-30 backdrop-blur-xl bg-black/70 border-b border-zinc-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="/" class="text-xs font-semibold tracking-[0.3em] text-zinc-300 uppercase">
-        NIRAI
-      </a>
-      <nav class="nav-scroll hidden md:flex items-center gap-6 text-xs text-zinc-300">
-        <a href="/services" class="hover:text-white transition-colors">Services</a>
-        <a href="/automations" class="hover:text-white transition-colors">Automations</a>
-        <a href="/clients" class="hover:text-white transition-colors">Our Clients</a>
-        <a href="/marketing" class="hover:text-white transition-colors">Marketing</a>
-        <a href="/youtube-growth" class="hover:text-white transition-colors">YouTube Growth</a>
-        <a href="/courses" class="hover:text-white transition-colors">Courses</a>
-        <a href="/books" class="hover:text-white transition-colors">Books</a>
-        <a href="/about" class="hover:text-white transition-colors">About Us</a>
-        <a href="/contact" class="text-white">Contact Us</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="min-h-screen text-white">
-    <section class="border-b border-zinc-800/80 fade-section">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16">
-        <p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.25em]">
-          Contact Nirai
-        </p>
-        <h1 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold">
-          Let’s Build Something Massive Together! 🚀
-        </h1>
-        <div class="mt-8 space-y-6 text-sm sm:text-base text-zinc-400 max-w-4xl">
-          <p>
-            Whether you are ready to scale right this second or just want to clear up a few doubts before taking the leap, we want to hear from you! At NIRAI, we are fueled by high energy, big ideas, and real results. No matter where you are on your journey, your next major breakthrough starts with a simple conversation.
-          </p>
-          <p class="font-medium text-white">
-            Drop us a line and let us know how we can help you win:
-          </p>
-
-          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 pt-4">
-            <div class="rounded-2xl border border-zinc-800/80 bg-black/40 p-5">
-              <h3 class="text-lg font-semibold text-white">🎥 Hey Creators: Let’s Explode Your Channel!</h3>
-              <p class="mt-2 text-sm text-zinc-400">Tired of battling the algorithm alone? If you are ready to turn your passion into a viral powerhouse, maximize your viewer retention, and flood your channel with subscribers, let’s talk strategy. Tell us about your content, and let’s plan your next massive growth spurt!</p>
-            </div>
-            
-            <div class="rounded-2xl border border-zinc-800/80 bg-black/40 p-5">
-              <h3 class="text-lg font-semibold text-white">💼 Hey Business Owners: Let’s Scale Your Infrastructure!</h3>
-              <p class="mt-2 text-sm text-zinc-400">Ready to strip away operational drag and see what your business is truly capable of? Reach out today for a deep-dive analytical overview of your current metrics. Let's talk about how our custom AI-enabled workflows and growth architecture can skyrocket your conversions.</p>
-            </div>
-            
-            <div class="rounded-2xl border border-zinc-800/80 bg-black/40 p-5">
-              <h3 class="text-lg font-semibold text-white">📚 Curious Minds: Let’s Unlock Premium Knowledge!</h3>
-              <p class="mt-2 text-sm text-zinc-400">Looking to sharpen your skills and master the digital landscape on your own terms? If you are interested in diving into our high-value books, premium video content, or cutting-edge AI courses, let us know what you want to learn next. We’ll get you set up with the exact resources you need.</p>
-            </div>
+    <main>
+      <!-- HERO + OPEN INQUIRY TRACKS (No Cards, No Emojis) -->
+      <section class="py-24 md:py-32 bg-[#080A0F] fade-section visible">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+          <div class="max-w-4xl">
+            <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#22C3E6]">
+              Contact NIRAI
+            </p>
+            <h1 class="mt-5 text-[clamp(2.75rem,5.8vw,5rem)] font-medium leading-[1.0] tracking-[-0.035em] text-[#EDF1F5]">
+              Let’s build something massive together.
+            </h1>
+            <p class="mt-8 text-base sm:text-lg leading-relaxed text-[#9AA6B6] max-w-2xl">
+              Whether you are ready to scale immediately or want to clarify how our architecture fits your business before committing, start with a straightforward conversation. No high-pressure sales pitches—only honest technical assessment.
+            </p>
           </div>
 
-          <h3 class="text-xl font-medium text-white pt-4">Got Doubts? Let’s Clear Them Up! 🤝</h3>
-          <p>
-            Choosing the right partner is a big deal, and it is completely normal to have questions about how AI workflows or algorithmic growth will fit your specific brand. Don't hesitate to reach out even if you are just brainstorming!
-          </p>
-          <p>
-            We don't do high-pressure sales pitches. We do honest, transparent conversations. Even if you aren't ready to get started today, drop your question below—we are always here to help you navigate the future of your brand.
-          </p>
-          <p class="pt-2 text-white font-medium">
-            Fill out the form below, and let’s make something incredible happen!
-          </p>
-        </div>
-      </div>
-    </section>
+          <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+            <div class="pt-6 border-t border-[#E5944E]/60">
+              <div class="flex items-center gap-3 text-[#E5944E]">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2" y="3" width="12" height="10" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M6.5 6l4 2-4 2V6z" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span class="font-mono-tech text-xs uppercase tracking-[0.2em]">01 / Creators</span>
+              </div>
+              <h2 class="mt-4 text-xl font-medium text-[#EDF1F5]">Explode your channel</h2>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                Turn creative output into a retention-engineered growth engine and build durable subscriber momentum.
+              </p>
+            </div>
 
-    <section class="fade-section">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-        <div class="grid gap-10 lg:grid-cols-5">
-          <div class="lg:col-span-3">
-            <form id="contactForm" class="space-y-4">
-              <div class="grid gap-4 sm:grid-cols-2">
+            <div class="pt-6 border-t border-[#22C3E6]/60">
+              <div class="flex items-center gap-3 text-[#22C3E6]">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 14V5l6-3 6 3v9H2z" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M6 14v-4h4v4" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span class="font-mono-tech text-xs uppercase tracking-[0.2em]">02 / Business Owners</span>
+              </div>
+              <h2 class="mt-4 text-xl font-medium text-[#EDF1F5]">Scale infrastructure</h2>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                Strip away operational drag with custom AI workflows and conversion architecture built around your metrics.
+              </p>
+            </div>
+
+            <div class="pt-6 border-t border-white/25">
+              <div class="flex items-center gap-3 text-[#9AA6B6]">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 2h9v12H3V2z" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M6 6h4M6 9h4" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span class="font-mono-tech text-xs uppercase tracking-[0.2em]">03 / Learners</span>
+              </div>
+              <h2 class="mt-4 text-xl font-medium text-[#EDF1F5]">Unlock playbooks</h2>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                Explore our technical books, video systems, and AI courses tailored to your team or independent study.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORM & OPEN BRIEFING SIDEBAR -->
+      <section class="py-24 md:py-32 bg-[#0E131B] fade-section">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
+          <div class="lg:col-span-7">
+            <h2 class="text-2xl sm:text-3xl font-medium text-[#EDF1F5] mb-8">Send an inquiry</h2>
+            <form id="contactForm" class="space-y-6">
+              <div class="grid gap-6 sm:grid-cols-2">
                 <div class="space-y-2">
-                  <label class="text-xs text-zinc-400">Name</label>
-                  <input class="field w-full text-sm text-white" name="name" placeholder="Your name" required />
+                  <label class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8D97A3]" for="name">Name</label>
+                  <input id="name" class="field-sharp w-full text-sm" name="name" placeholder="Your name" required />
                 </div>
                 <div class="space-y-2">
-                  <label class="text-xs text-zinc-400">Email</label>
-                  <input class="field w-full text-sm text-white" name="email" placeholder="you@company.com" type="email"
-                    required />
+                  <label class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8D97A3]" for="email">Email</label>
+                  <input id="email" class="field-sharp w-full text-sm" name="email" placeholder="you@company.com" type="email" required />
                 </div>
               </div>
 
-              <div class="grid gap-4 sm:grid-cols-2">
+              <div class="grid gap-6 sm:grid-cols-2">
                 <div class="space-y-2">
-                  <label class="text-xs text-zinc-400">Company</label>
-                  <input class="field w-full text-sm text-white" name="company" placeholder="Company / brand" />
+                  <label class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8D97A3]" for="company">Company</label>
+                  <input id="company" class="field-sharp w-full text-sm" name="company" placeholder="Company or channel" />
                 </div>
                 <div class="space-y-2">
-                  <label class="text-xs text-zinc-400" for="interest">Interested in</label>
-                  <select id="interest" class="field w-full text-sm text-white" name="interest">
+                  <label class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8D97A3]" for="interest">Interested in</label>
+                  <select id="interest" class="field-sharp w-full text-sm" name="interest">
                     <option value="Marketing">Marketing</option>
                     <option value="YouTube Growth">YouTube Growth</option>
                     <option value="Automations">Automations</option>
@@ -215,103 +141,94 @@
               </div>
 
               <div class="space-y-2">
-                <label class="text-xs text-zinc-400">Message</label>
-                <textarea class="field w-full text-sm text-white min-h-[140px]" name="message"
-                  placeholder="What are you trying to scale, and what would success look like?" required></textarea>
+                <label class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8D97A3]" for="message">Message</label>
+                <textarea id="message" class="field-sharp w-full text-sm min-h-[160px]" name="message" placeholder="What are you trying to scale, and what would success look like?" required></textarea>
               </div>
 
-              <div class="flex flex-wrap gap-4 pt-2">
-                <button type="submit"
-                  class="btn-press rounded-full bg-white text-black px-6 py-3 text-sm font-medium shadow-sm">
-                  Send message
+              <div class="flex flex-wrap items-center gap-8 pt-2">
+                <button type="submit" class="inline-flex items-center gap-3 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-8 py-4 text-sm font-medium hover:bg-[#F0A35E] transition-colors">
+                  <span>Send message</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  </svg>
                 </button>
-                <a href="/">
-                  <button type="button"
-                    class="btn-press rounded-full border border-zinc-700/80 px-6 py-3 text-sm font-medium text-zinc-100 bg-zinc-950/40 backdrop-blur-sm hover:border-zinc-400">
-                    Back to home
-                  </button>
+                <a href="/" class="inline-flex items-center gap-2 text-sm text-[#9AA6B6] hover:text-[#EDF1F5] transition-colors">
+                  <span>Back to home</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  </svg>
                 </a>
               </div>
 
-              <p id="formHint" class="text-xs text-zinc-500 pt-2"></p>
+              <p id="formHint" class="text-xs text-[#8D97A3] pt-2"></p>
             </form>
           </div>
 
-          <aside class="lg:col-span-2 space-y-4">
-            <div class="rounded-3xl border border-zinc-800/80 bg-black/40 p-6">
-              <p class="text-sm font-semibold text-zinc-100">
+          <aside class="lg:col-span-5 space-y-12 lg:pt-2">
+            <div class="pt-6 border-t border-white/[0.12]">
+              <p class="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#22C3E6]">
                 What to include
               </p>
-              <ul class="mt-4 space-y-2 text-sm text-zinc-400">
-                <li>• Your business model and target customer</li>
-                <li>• Your main constraint (time, team, consistency)</li>
-                <li>• What you’ve tried so far</li>
-                <li>• The outcome you want to make predictable</li>
+              <ul class="mt-6 space-y-3 text-sm sm:text-base text-[#9AA6B6]">
+                <li class="flex items-start gap-3"><span class="mt-2.5 h-px w-3 bg-[#22C3E6] shrink-0"></span>Your business model and target customer</li>
+                <li class="flex items-start gap-3"><span class="mt-2.5 h-px w-3 bg-[#22C3E6] shrink-0"></span>Your main constraint (time, team, consistency)</li>
+                <li class="flex items-start gap-3"><span class="mt-2.5 h-px w-3 bg-[#22C3E6] shrink-0"></span>What you’ve tried so far</li>
+                <li class="flex items-start gap-3"><span class="mt-2.5 h-px w-3 bg-[#22C3E6] shrink-0"></span>The outcome you want to make predictable</li>
               </ul>
             </div>
 
-            <div class="rounded-3xl border border-zinc-800/80 bg-black/40 p-6">
-              <p class="text-sm font-semibold text-zinc-100">Direct</p>
-              <p class="mt-3 text-sm text-zinc-400">
-                Email:
-                <a class="text-blue-300 hover:text-white" href="mailto:niraigrp@gmail.com">niraigrp@gmail.com</a>
+            <div class="pt-6 border-t border-white/[0.12]">
+              <p class="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#E5944E]">
+                Direct Email
               </p>
-              <p class="mt-2 text-sm text-zinc-500">
-
+              <p class="mt-4 text-lg font-medium text-[#EDF1F5]">
+                <a class="hover:text-[#E5944E] transition-colors" href="mailto:niraigrp@gmail.com">niraigrp@gmail.com</a>
               </p>
             </div>
           </aside>
         </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#080A0F] border-t border-white/[0.08] py-10">
+      <div class="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6C7889]">
+        <span class="font-mono-tech tracking-[0.3em] text-[#EDF1F5] uppercase">NIRAI</span>
+        <span>Elevate, Integrate and Authenticate</span>
       </div>
-    </section>
-  </main>
+    </footer>
 
-  <script>
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("visible");
-        });
-      },
-      { threshold: 0.25 }
-    );
+    <script src="/nirai.js"></script>
+    <script>
+      const form = document.getElementById("contactForm");
+      const hint = document.getElementById("formHint");
 
-    document
-      .querySelectorAll(".fade-section")
-      .forEach((el) => observer.observe(el));
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = (data.get("name") || "").toString().trim();
+        const email = (data.get("email") || "").toString().trim();
+        const company = (data.get("company") || "").toString().trim();
+        const interest = (data.get("interest") || "").toString().trim();
+        const message = (data.get("message") || "").toString().trim();
 
-    const form = document.getElementById("contactForm");
-    const hint = document.getElementById("formHint");
+        const subject = encodeURIComponent(`Nirai inquiry: ${interest}`);
+        const body = encodeURIComponent(
+          [
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Company: ${company || "-"}`,
+            `Interested in: ${interest}`,
+            "",
+            message,
+          ].join("\n")
+        );
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const name = (data.get("name") || "").toString().trim();
-      const email = (data.get("email") || "").toString().trim();
-      const company = (data.get("company") || "").toString().trim();
-      const interest = (data.get("interest") || "").toString().trim();
-      const message = (data.get("message") || "").toString().trim();
+        const to = "niraigrp@gmail.com";
+        window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
 
-      const subject = encodeURIComponent(`Nirai inquiry: ${interest}`);
-      const body = encodeURIComponent(
-        [
-          `Name: ${name}`,
-          `Email: ${email}`,
-          `Company: ${company || "-"}`,
-          `Interested in: ${interest}`,
-          "",
-          message,
-        ].join("\n")
-      );
-
-      // Replace email later if needed:
-      const to = "niraigrp@gmail.com";
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-
-      hint.textContent =
-        "If nothing opened: you may not have a default email app set. You can also email niraigrp@gmail.com directly.";
-    });
-  </script>
-</body>
-
+        hint.textContent =
+          "If nothing opened: you may not have a default email app set. You can also email niraigrp@gmail.com directly.";
+      });
+    </script>
+  </body>
 </html>

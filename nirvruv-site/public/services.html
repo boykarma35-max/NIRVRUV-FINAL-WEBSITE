@@ -2,372 +2,251 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Nirai – Services</title>
+    <title>NIRAI — Services</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Tailwind via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-          "Segoe UI", sans-serif;
-        color: #f9fafb;
-        background-image: radial-gradient(
-          circle at top,
-          #020617,
-          #020617 25%,
-          #020617 40%,
-          #020617 60%,
-          #0b1120 80%,
-          #0f172a 100%
-        );
-        background-attachment: fixed;
-      }
-
-      .bg-glow {
-        pointer-events: none;
-        position: fixed;
-        inset: 0;
-        opacity: 0.7;
-        z-index: -10;
-      }
-      .bg-glow::before,
-      .bg-glow::after {
-        content: "";
-        position: absolute;
-        border-radius: 9999px;
-        filter: blur(60px);
-      }
-      .bg-glow::before {
-        top: -10rem;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 40rem;
-        height: 24rem;
-        background: rgba(37, 99, 235, 0.4);
-      }
-      .bg-glow::after {
-        right: -4rem;
-        bottom: -4rem;
-        width: 20rem;
-        height: 20rem;
-        background: rgba(56, 189, 248, 0.3);
-      }
-
-      .fade-section {
-        opacity: 0;
-        transform: translateY(40px);
-        transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-      }
-      .fade-section.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .btn-press {
-        transition: transform 0.12s ease-out, opacity 0.12s ease-out,
-          box-shadow 0.2s ease-out, background-color 0.2s ease-out,
-          border-color 0.2s ease-out;
-      }
-      .btn-press:hover {
-        transform: translateY(-1px) scale(1.03);
-      }
-      .btn-press:active {
-        transform: translateY(0) scale(0.96);
-        opacity: 0.85;
-      }
-
-      @media (max-width: 768px) {
-        .nav-scroll {
-          overflow-x: auto;
-
-        }
-        .nav-scroll::-webkit-scrollbar {
-          display: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="/nirai.css" />
   </head>
   <body>
-    <div class="bg-glow"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- NAV -->
-    <header
-      class="sticky top-0 z-30 backdrop-blur-xl bg-black/70 border-b border-zinc-800/80"
-    >
-      <div
-        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
-      >
-        <a
-          href="/"
-          class="text-xs font-semibold tracking-[0.3em] text-zinc-300 uppercase"
-        >
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-[#080A0F]/85">
+      <div class="max-w-[1280px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+        <a href="/" class="font-mono-tech text-xs font-medium tracking-[0.3em] text-[#EDF1F5] uppercase">
           NIRAI
         </a>
-        <nav
-          class="nav-scroll hidden md:flex items-center gap-6 text-xs text-zinc-300"
-        >
-          <a href="/" class="hover:text-white transition-colors"
-            >Home</a
-          >
-          <a href="/services" class="text-white">Services</a>
-          <a href="/automations" class="hover:text-white transition-colors"
-            >Automations</a
-          >
-          <a href="/clients" class="hover:text-white transition-colors"
-            >Our Clients</a
-          >
-          <a href="/about" class="hover:text-white transition-colors"
-            >About Us</a
-          >
-          <a href="/marketing" class="hover:text-white transition-colors"
-            >Marketing</a
-          >
-          <a href="/youtube-growth" class="hover:text-white transition-colors"
-            >YouTube Growth</a
-          >
-          <a href="/courses" class="hover:text-white transition-colors"
-            >Courses</a
-          >
-          <a href="/books" class="hover:text-white transition-colors"
-            >Books</a
-          >
-          <a href="/contact" class="hover:text-white transition-colors"
-            >Contact Us</a
-          >
+        <nav class="hidden lg:flex items-center gap-8 text-xs text-[#9AA6B6]">
+          <a href="/services" class="text-[#EDF1F5] font-medium">Services</a>
+          <a href="/automations" class="hover:text-[#EDF1F5] transition-colors">Automations</a>
+          <a href="/clients" class="hover:text-[#EDF1F5] transition-colors">Clients</a>
+          <a href="/marketing" class="hover:text-[#EDF1F5] transition-colors">Marketing</a>
+          <a href="/youtube-growth" class="hover:text-[#EDF1F5] transition-colors">YouTube</a>
+          <a href="/courses" class="hover:text-[#EDF1F5] transition-colors">Courses</a>
+          <a href="/books" class="hover:text-[#EDF1F5] transition-colors">Books</a>
+          <a href="/about" class="hover:text-[#EDF1F5] transition-colors">About</a>
+          <a href="/contact" class="rounded-[2px] bg-[#E5944E] text-[#080A0F] px-4 py-2 font-medium hover:bg-[#F0A35E] transition-colors">Contact</a>
         </nav>
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" class="lg:hidden font-mono-tech text-xs uppercase tracking-[0.2em] text-[#EDF1F5]">
+          Menu
+        </button>
+      </div>
+      <div id="mobileMenuDrawer" class="hidden lg:hidden bg-[#0E131B] px-6 py-6 flex flex-col gap-4 text-sm text-[#9AA6B6]">
+        <a href="/services" class="text-[#EDF1F5] font-medium">Services</a>
+        <a href="/automations" class="hover:text-[#EDF1F5]">Automations</a>
+        <a href="/clients" class="hover:text-[#EDF1F5]">Clients</a>
+        <a href="/marketing" class="hover:text-[#EDF1F5]">Marketing</a>
+        <a href="/youtube-growth" class="hover:text-[#EDF1F5]">YouTube</a>
+        <a href="/courses" class="hover:text-[#EDF1F5]">Courses</a>
+        <a href="/books" class="hover:text-[#EDF1F5]">Books</a>
+        <a href="/about" class="hover:text-[#EDF1F5]">About</a>
+        <a href="/contact" class="mt-2 inline-flex w-fit items-center gap-2 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-5 py-2.5 text-sm font-medium">Contact Us</a>
       </div>
     </header>
 
-    <main class="min-h-screen text-white">
-      <!-- HERO -->
-      <section class="fade-section">
-        <div
-          class="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-8 lg:pt-24 lg:pb-12"
-        >
-          <p
-            class="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.25em]"
-          >
-            Services
-          </p>
-          <h1 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold">
-            Services that turn brands into infrastructure.
-          </h1>
-          <p class="mt-5 text-sm sm:text-base text-zinc-400 max-w-2xl">
-            This page outlines the core ways nirai works with brands and
-            creators. Content here is placeholder for now—you can change any
-            wording later while keeping the structure and design.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="/contact">
-              <button
-                class="btn-press rounded-full bg-white text-black px-6 py-2.5 text-xs sm:text-sm font-medium shadow-sm"
-              >
-                Talk to our team
-              </button>
-            </a>
-            <a href="/">
-              <button
-                class="btn-press rounded-full border border-zinc-700/80 px-6 py-2.5 text-xs sm:text-sm font-medium text-zinc-100 bg-zinc-950/40 backdrop-blur-sm hover:border-zinc-400"
-              >
-                Back to home
-              </button>
-            </a>
+    <main>
+      <!-- HERO: Wide Headline + Panoramic Photography Band -->
+      <section class="pt-24 pb-16 md:pt-32 md:pb-24 bg-[#080A0F] fade-section visible">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <div class="lg:col-span-8">
+              <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#22C3E6]">
+                Services
+              </p>
+              <h1 class="mt-5 text-[clamp(2.75rem,5.8vw,5rem)] font-medium leading-[1.0] tracking-[-0.035em] text-[#EDF1F5]">
+                Services that turn brands into infrastructure.
+              </h1>
+            </div>
+            <div class="lg:col-span-4 space-y-6">
+              <p class="text-base leading-relaxed text-[#9AA6B6]">
+                Every engagement links brand positioning, campaign execution, and autonomous AI workflows into one compounding growth system.
+              </p>
+              <div class="flex flex-wrap items-center gap-7">
+                <a href="/contact" class="inline-flex items-center gap-3 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-7 py-3.5 text-sm font-medium hover:bg-[#F0A35E] transition-colors">
+                  <span>Talk to our team</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  </svg>
+                </a>
+                <a href="/" class="inline-flex items-center gap-2 text-sm text-[#9AA6B6] hover:text-[#EDF1F5] transition-colors">
+                  <span>Back to home</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-16 aspect-[21/9] w-full overflow-hidden soft-elevation">
+            <img src="/images/architecture-dusk.jpg" alt="Modern steel and glass architecture at dusk" class="w-full h-full object-cover" />
           </div>
         </div>
       </section>
 
-      <!-- SECTION: Service pillars -->
-      <section class="border-t border-zinc-800/80 fade-section">
-        <div
-          class="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid gap-8 md:grid-cols-3"
-        >
-          <div class="space-y-3">
-            <h2 class="text-sm font-semibold text-zinc-200">
-              Brand & Growth Architecture
+      <!-- SERVICE PILLARS: Open 3-Column Strip -->
+      <section class="py-24 md:py-32 bg-[#0E131B] fade-section">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+          <div class="pt-6 border-t border-white/[0.12]">
+            <p class="font-mono-tech text-xs text-[#E5944E] mb-4">01</p>
+            <h2 class="text-2xl font-medium text-[#EDF1F5]">
+              Brand &amp; Growth Architecture
             </h2>
-            <p class="text-sm text-zinc-400">
-              We design how your brand, offers, and messaging connect across
-              every channel so that growth feels coordinated, not chaotic.
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+              We design how your brand, offers, and messaging connect across every channel so that growth feels coordinated, not chaotic.
             </p>
-            <ul class="text-xs text-zinc-500 space-y-1.5">
-              <li>• Positioning & offer clarity</li>
-              <li>• Funnel & touchpoint mapping</li>
-              <li>• Measurement frameworks</li>
+            <ul class="mt-6 space-y-2.5 text-sm text-[#8D97A3]">
+              <li class="flex items-center gap-3"><span class="h-px w-3 bg-[#22C3E6]"></span>Positioning &amp; offer clarity</li>
+              <li class="flex items-center gap-3"><span class="h-px w-3 bg-[#22C3E6]"></span>Funnel &amp; touchpoint mapping</li>
+              <li class="flex items-center gap-3"><span class="h-px w-3 bg-[#22C3E6]"></span>Measurement frameworks</li>
             </ul>
           </div>
 
-          <div class="space-y-3">
-            <h2 class="text-sm font-semibold text-zinc-200">
+          <div class="pt-6 border-t border-white/[0.12]">
+            <p class="font-mono-tech text-xs text-[#22C3E6] mb-4">02</p>
+            <h2 class="text-2xl font-medium text-[#EDF1F5]">
               Performance Campaigns
             </h2>
-            <p class="text-sm text-zinc-400">
-              Paid and owned media run against a system, not isolated ads—
-              built to compound instead of burn out.
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+              Paid and owned media run against a system, not isolated ads—built to compound instead of burn out.
             </p>
-            <ul class="text-xs text-zinc-500 space-y-1.5">
-              <li>• Strategy & creative direction</li>
-              <li>• Experiment design and testing</li>
-              <li>• Reporting built for decisions</li>
+            <ul class="mt-6 space-y-2.5 text-sm text-[#8D97A3]">
+              <li class="flex items-center gap-3"><span class="h-px w-3 bg-[#22C3E6]"></span>Strategy &amp; creative direction</li>
+              <li class="flex items-center gap-3"><span class="h-px w-3 bg-[#22C3E6]"></span>Experiment design and testing</li>
+              <li class="flex items-center gap-3"><span class="h-px w-3 bg-[#22C3E6]"></span>Reporting built for decisions</li>
             </ul>
           </div>
 
-          <div class="space-y-3">
-            <h2 class="text-sm font-semibold text-zinc-200">
+          <div class="pt-6 border-t border-white/[0.12]">
+            <p class="font-mono-tech text-xs text-[#9AA6B6] mb-4">03</p>
+            <h2 class="text-2xl font-medium text-[#EDF1F5]">
               AI-Enabled Workflows
             </h2>
-            <p class="text-sm text-zinc-400">
-              We layer AI into your marketing stack so the system runs even when
-              you are not in the room.
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+              We layer AI into your marketing stack so the system runs even when you are not in the room.
             </p>
-            <ul class="text-xs text-zinc-500 space-y-1.5">
-              <li>• Lead handling & qualification</li>
-              <li>• Content ops & repurposing</li>
-              <li>• Reporting and insight surfacing</li>
+            <ul class="mt-6 space-y-2.5 text-sm text-[#8D97A3]">
+              <li class="flex items-center gap-3"><span class="h-px w-3 bg-[#22C3E6]"></span>Lead handling &amp; qualification</li>
+              <li class="flex items-center gap-3"><span class="h-px w-3 bg-[#22C3E6]"></span>Content ops &amp; repurposing</li>
+              <li class="flex items-center gap-3"><span class="h-px w-3 bg-[#22C3E6]"></span>Reporting and insight surfacing</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- SECTION: Process overview -->
-      <section class="border-t border-zinc-800/80 fade-section">
-        <div
-          class="max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:flex lg:items-start lg:gap-16"
-        >
-          <div class="flex-1 sticky top-24">
-            <p
-              class="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.25em]"
-            >
+      <!-- BLUEPRINT PROCESS: Sticky Left Lead + Open Specification Steps -->
+      <section class="py-24 md:py-36 bg-[#080A0F] fade-section">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <p class="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#E5944E]">
               How we work
             </p>
-            <h2 class="mt-4 text-2xl sm:text-3xl font-semibold leading-tight">
-              The NIRAI Product Blueprint:<br/> Engineering Growth Architecture
+            <h2 class="mt-5 text-[clamp(2rem,3.6vw,3.15rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#EDF1F5]">
+              The NIRAI Product Blueprint: Engineering Growth Architecture
             </h2>
-            <p class="mt-4 text-sm sm:text-base text-zinc-400">
+            <p class="mt-6 text-base leading-relaxed text-[#9AA6B6]">
               Every product we launch is more than just a digital asset; it is a high-performance engine built on a foundation of AI-enabled workflows and growth-centric architecture. We don’t just build products—we build systems that scale.
             </p>
-            <p class="mt-8 text-sm text-zinc-300 font-medium italic">
+            <p class="mt-8 text-sm text-[#EDF1F5] font-medium">
               Invest in a system, not just a product. Experience the power of AI-enabled growth architecture with NIRAI.
             </p>
           </div>
-          <div class="mt-8 lg:mt-0 flex-1 space-y-6">
-            <!-- Step 1 -->
-            <div
-              class="rounded-2xl border border-zinc-800/80 bg-black/40 p-6 shadow-sm transition hover:border-zinc-600/80"
-            >
-              <p class="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-2">
-                01 · Growth Architecture & Visual Infrastructure
+
+          <div class="lg:col-span-7 divide-y divide-white/[0.08]">
+            <div class="pb-12">
+              <p class="font-mono-tech text-xs text-[#22C3E6] uppercase tracking-[0.2em]">
+                01 / Growth Architecture &amp; Visual Infrastructure
               </p>
-              <p class="text-sm text-zinc-400 mb-4">
-                Before a single line of code or prompt is written, we architect the brand’s visual and strategic foundation. We believe that for a product to grow, its "DNA" must be designed for conversion.
+              <p class="mt-4 text-base leading-relaxed text-[#9AA6B6]">
+                Before a single line of code or prompt is written, we architect the brand’s visual and strategic foundation. For a product to grow, its DNA must be designed for conversion.
               </p>
-              <ul class="text-xs text-zinc-300 space-y-3">
-                <li><strong class="text-white font-medium">Aesthetic Engineering:</strong> We establish a high-end, minimalist visual identity that ensures your product commands a premium in the marketplace.</li>
-                <li><strong class="text-white font-medium">Scalability Mapping:</strong> We design the growth architecture to handle rapid expansion, whether it's an AI course or a dropshipping storefront, ensuring the backend never breaks under volume.</li>
-                <li><strong class="text-white font-medium">Market Positioning:</strong> Our products are built to solve specific market gaps identified through rigorous data analysis.</li>
-              </ul>
-            </div>
-            
-            <!-- Step 2 -->
-            <div
-              class="rounded-2xl border border-zinc-800/80 bg-black/40 p-6 shadow-sm transition hover:border-zinc-600/80"
-            >
-              <p class="text-xs font-semibold text-sky-400 uppercase tracking-widest mb-2">
-                02 · AI-Enabled Workflow Integration
-              </p>
-              <p class="text-sm text-zinc-400 mb-4">
-                Efficiency is our core competitive advantage. We leverage proprietary AI workflows to automate the repetitive and amplify the creative, allowing for rapid deployment without sacrificing quality.
-              </p>
-              <ul class="text-xs text-zinc-300 space-y-3">
-                <li><strong class="text-white font-medium">Automated Content Pipelines:</strong> We implement AI-enabled workflows that handle everything from script generation and high-end image creation to social media distribution.</li>
-                <li><strong class="text-white font-medium">Prompt-Driven Logic:</strong> Every product integrates advanced prompt engineering, ensuring that the AI tools you receive are tuned for professional-grade output and maximum ROI.</li>
-                <li><strong class="text-white font-medium">Workflow Optimization:</strong> We strip away manual friction, replacing human-intensive tasks with precise, AI-driven automation that works 24/7.</li>
-              </ul>
+              <div class="mt-6 space-y-3 text-sm text-[#9AA6B6]">
+                <p><span class="font-medium text-[#EDF1F5]">Aesthetic Engineering:</span> High-end minimalist visual identity ensuring your product commands a premium.</p>
+                <p><span class="font-medium text-[#EDF1F5]">Scalability Mapping:</span> Growth architecture built to absorb rapid expansion without backend breakage.</p>
+                <p><span class="font-medium text-[#EDF1F5]">Market Positioning:</span> Products structured around specific market gaps uncovered through rigorous data analysis.</p>
+              </div>
             </div>
 
-            <!-- Step 3 -->
-            <div
-              class="rounded-2xl border border-zinc-800/80 bg-black/40 p-6 shadow-sm transition hover:border-zinc-600/80"
-            >
-              <p class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-2">
-                03 · Algorithmic Synergy & Distribution
+            <div class="py-12">
+              <p class="font-mono-tech text-xs text-[#22C3E6] uppercase tracking-[0.2em]">
+                02 / AI-Enabled Workflow Integration
               </p>
-              <p class="text-sm text-zinc-400 mb-4">
-                A product is only as good as the eyes that see it. We build distribution logic directly into the product’s architecture, ensuring it is "algorithm-ready" for YouTube and social media platforms.
+              <p class="mt-4 text-base leading-relaxed text-[#9AA6B6]">
+                Efficiency is our core competitive advantage. We leverage proprietary AI workflows to automate the repetitive and amplify the creative.
               </p>
-              <ul class="text-xs text-zinc-300 space-y-3">
-                <li><strong class="text-white font-medium">Retention-Focused Design:</strong> Whether it’s a course module or a product ad, the content is engineered to trigger high-retention signals on platform algorithms.</li>
-                <li><strong class="text-white font-medium">Conversion-Optimized Funnels:</strong> We deploy AI-driven sales funnels that adapt to user behavior, increasing the lifetime value (LTV) of every customer.</li>
-                <li><strong class="text-white font-medium">Social Signal Integration:</strong> Our products are designed to be shared, leveraging viral loops and social proof to drive organic growth.</li>
-              </ul>
+              <div class="mt-6 space-y-3 text-sm text-[#9AA6B6]">
+                <p><span class="font-medium text-[#EDF1F5]">Automated Content Pipelines:</span> Script generation, high-end visual assets, and social media distribution.</p>
+                <p><span class="font-medium text-[#EDF1F5]">Prompt-Driven Logic:</span> Tuned prompt engineering for reliable, production-grade output and ROI.</p>
+                <p><span class="font-medium text-[#EDF1F5]">Workflow Optimization:</span> Replacing manual bottlenecks with continuous 24/7 AI automation.</p>
+              </div>
             </div>
 
-            <!-- Step 4 -->
-            <div
-              class="rounded-2xl border border-zinc-800/80 bg-black/40 p-6 shadow-sm transition hover:border-zinc-600/80"
-            >
-              <p class="text-xs font-semibold text-purple-400 uppercase tracking-widest mb-2">
-                04 · Recursive Data Evolution
+            <div class="py-12">
+              <p class="font-mono-tech text-xs text-[#22C3E6] uppercase tracking-[0.2em]">
+                03 / Algorithmic Synergy &amp; Distribution
               </p>
-              <p class="text-sm text-zinc-400 mb-4">
-                At NIRAI, the work doesn't stop at launch. We use a recursive feedback loop to ensure the product architecture evolves alongside changing market trends and AI advancements.
+              <p class="mt-4 text-base leading-relaxed text-[#9AA6B6]">
+                We build distribution logic directly into the product’s architecture so it is algorithm-ready for YouTube and social platforms.
               </p>
-              <ul class="text-xs text-zinc-300 space-y-3">
-                <li><strong class="text-white font-medium">Performance Analytics:</strong> We monitor key metrics—CTR, retention, and conversion—to identify opportunities for hyper-optimization.</li>
-                <li><strong class="text-white font-medium">Agile Iteration:</strong> As AI technology advances, we update our workflows and product logic, ensuring your brand remains at the cutting edge of the industry.</li>
-                <li><strong class="text-white font-medium">Profit Maximization:</strong> Every update is focused on one goal: increasing efficiency while lowering acquisition costs.</li>
-              </ul>
+              <div class="mt-6 space-y-3 text-sm text-[#9AA6B6]">
+                <p><span class="font-medium text-[#EDF1F5]">Retention-Focused Design:</span> Engineered to trigger high-retention signals on platform algorithms.</p>
+                <p><span class="font-medium text-[#EDF1F5]">Conversion-Optimized Funnels:</span> Adaptive AI-driven funnels that increase customer lifetime value.</p>
+                <p><span class="font-medium text-[#EDF1F5]">Social Signal Integration:</span> Viral loops and social proof embedded directly into distribution.</p>
+              </div>
+            </div>
+
+            <div class="pt-12">
+              <p class="font-mono-tech text-xs text-[#22C3E6] uppercase tracking-[0.2em]">
+                04 / Recursive Data Evolution
+              </p>
+              <p class="mt-4 text-base leading-relaxed text-[#9AA6B6]">
+                We operate a continuous feedback loop so your product architecture evolves alongside changing market trends and AI capabilities.
+              </p>
+              <div class="mt-6 space-y-3 text-sm text-[#9AA6B6]">
+                <p><span class="font-medium text-[#EDF1F5]">Performance Analytics:</span> Tracking CTR, retention, and conversion to pinpoint hyper-optimization gains.</p>
+                <p><span class="font-medium text-[#EDF1F5]">Agile Iteration:</span> Ongoing updates to workflows and logic as AI tooling advances.</p>
+                <p><span class="font-medium text-[#EDF1F5]">Profit Maximization:</span> Increasing operational efficiency while steadily lowering acquisition costs.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION: CTA -->
-      <section class="border-t border-zinc-800/80 fade-section">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
-          <h2 class="text-2xl sm:text-3xl font-semibold">
-            Want to plug your brand into a system like this?
-          </h2>
-          <p class="mt-4 text-sm sm:text-base text-zinc-400">
-            When you are ready, this call-to-action can point to your preferred
-            contact method, application form, or calendar.
-          </p>
-          <div class="mt-8 flex justify-center gap-4">
-            <a href="/contact">
-              <button
-                class="btn-press rounded-full bg-white text-black px-6 py-2.5 text-xs sm:text-sm font-medium shadow-sm"
-              >
-                Contact us
-              </button>
+      <!-- CTA: Left-aligned -->
+      <section class="py-24 md:py-32 bg-[#0E131B] fade-section">
+        <div class="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div class="lg:col-span-8">
+            <h2 class="text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#EDF1F5]">
+              Want to plug your brand into a system like this?
+            </h2>
+            <p class="mt-5 text-base sm:text-lg text-[#9AA6B6] max-w-xl">
+              Reach out to align your offer, distribution channels, and automated infrastructure.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-wrap items-center gap-7 lg:justify-end">
+            <a href="/contact" class="inline-flex items-center gap-3 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-7 py-3.5 text-sm font-medium hover:bg-[#F0A35E] transition-colors">
+              <span>Contact us</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+              </svg>
             </a>
-            <a href="/">
-              <button
-                class="btn-press rounded-full border border-zinc-700/80 px-6 py-2.5 text-xs sm:text-sm font-medium text-zinc-100 bg-zinc-950/40 backdrop-blur-sm hover:border-zinc-400"
-              >
-                Back to home
-              </button>
+            <a href="/" class="inline-flex items-center gap-2 text-sm text-[#9AA6B6] hover:text-[#EDF1F5] transition-colors">
+              <span>Back to home</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+              </svg>
             </a>
           </div>
         </div>
       </section>
     </main>
 
-    <script>
-      // Scroll-triggered fade-up
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-            }
-          });
-        },
-        { threshold: 0.25 }
-      );
-      document
-        .querySelectorAll(".fade-section")
-        .forEach((el) => observer.observe(el));
-    </script>
+    <footer class="bg-[#080A0F] border-t border-white/[0.08] py-10">
+      <div class="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#6C7889]">
+        <span class="font-mono-tech tracking-[0.3em] text-[#EDF1F5] uppercase">NIRAI</span>
+        <span>Elevate, Integrate and Authenticate</span>
+      </div>
+    </footer>
+
+    <script src="/nirai.js"></script>
   </body>
 </html>

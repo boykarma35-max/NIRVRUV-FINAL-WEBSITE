@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform, Variants } from "framer-motion";
-import { useRef } from "react";
+import { motion, Variants } from "framer-motion";
+import { useState } from "react";
 import DissectingLogo from "./components/DissectingLogo";
 
 const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 28 },
   visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.7,
+      duration: 0.65,
       ease: [0.22, 0.61, 0.36, 1],
       delay,
     },
@@ -33,7 +33,7 @@ function Section({
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.15 }}
       variants={fadeInUp}
       custom={delay}
     >
@@ -42,128 +42,536 @@ function Section({
   );
 }
 
-export default function HomePage() {
+function ArrowIcon({ size = 16 }: { size?: number }) {
   return (
-    <main className="min-h-screen text-white bg-[radial-gradient(circle_at_top,_#020617,_#020617_25%,_#020617_40%,_#020617_60%,_#0b1120_80%,_#0f172a_100%)]">
-      {/* subtle blue glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 opacity-70"
-      >
-        <div className="absolute -top-40 left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-blue-600/40 blur-3xl" />
-        <div className="absolute bottom-0 right-0 h-80 w-80 translate-x-1/3 translate-y-1/3 rounded-full bg-sky-500/30 blur-3xl" />
-      </div>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 8h10M9 4l4 4-4 4"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="square"
+      />
+    </svg>
+  );
+}
 
+const NAV_LINKS = [
+  { href: "/services", label: "Services" },
+  { href: "/automations", label: "Automations" },
+  { href: "/clients", label: "Clients" },
+  { href: "/marketing", label: "Marketing" },
+  { href: "/youtube-growth", label: "YouTube" },
+  { href: "/courses", label: "Courses" },
+  { href: "/books", label: "Books" },
+  { href: "/about", label: "About" },
+];
+
+export default function HomePage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <main className="min-h-screen bg-[#080A0F] text-[#EDF1F5]">
       {/* NAV */}
-      <nav className="sticky top-0 z-30 backdrop-blur-xl bg-black/70 border-b border-zinc-800/80">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="text-xs font-semibold tracking-[0.3em] text-zinc-300 uppercase hover:text-white transition-colors">
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-[#080A0F]/85">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+          <Link
+            href="/"
+            className="font-mono text-xs font-medium tracking-[0.3em] text-[#EDF1F5] uppercase"
+          >
             NIRAI
           </Link>
-          <div className="hidden md:flex items-center gap-6 text-xs text-zinc-300">
-            <Link href="/services" className="hover:text-white transition-colors">
-              Services
+
+          <nav className="hidden lg:flex items-center gap-8 text-xs text-[#9AA6B6]">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="hover:text-[#EDF1F5] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/contact"
+              className="rounded-[2px] bg-[#E5944E] text-[#080A0F] px-4 py-2 font-medium hover:bg-[#F0A35E] transition-colors"
+            >
+              Contact
             </Link>
-            <Link href="/automations" className="hover:text-white transition-colors">
-              Automations
-            </Link>
-            <Link href="/clients" className="hover:text-white transition-colors">
-              Our Clients
-            </Link>
-            <Link href="/marketing" className="hover:text-white transition-colors">
-              Marketing
-            </Link>
-            <Link href="/youtube-growth" className="hover:text-white transition-colors">
-              YouTube Growth
-            </Link>
-            <Link href="/courses" className="hover:text-white transition-colors">
-              Courses
-            </Link>
-            <Link href="/books" className="hover:text-white transition-colors">
-              Books
-            </Link>
-            <Link href="/about" className="hover:text-white transition-colors">
-              About Us
-            </Link>
-            <Link href="/contact" className="hover:text-white transition-colors">
-              Contact Us
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="lg:hidden font-mono text-xs uppercase tracking-[0.2em] text-[#EDF1F5]"
+            aria-expanded={menuOpen}
+            aria-label="Toggle navigation menu"
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
+
+        {menuOpen && (
+          <div className="lg:hidden bg-[#0E131B] px-6 py-6 flex flex-col gap-4 text-sm text-[#9AA6B6]">
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="hover:text-[#EDF1F5] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 inline-flex w-fit items-center gap-2 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-5 py-2.5 text-sm font-medium"
+            >
+              <span>Contact Us</span>
+              <ArrowIcon size={14} />
             </Link>
           </div>
-        </div>
-      </nav>
+        )}
+      </header>
 
       <div className="relative isolate">
-        {/* HERO */}
+        {/* HERO: Dissecting logo */}
         <DissectingLogo />
 
-        {/* SECTION 1: Value Props */}
-        <Section className="border-t border-zinc-800/80">
-          <div className="max-w-6xl mx-auto px-6 py-16 grid gap-10 md:grid-cols-4">
-            <div>
-              <h2 className="text-xs font-semibold text-zinc-300 uppercase tracking-[0.2em]">
-                Precision Growth
+        {/* SECTION 1: Value Props — Asymmetric Sticky Lead + Open Numbered Index */}
+        <Section className="py-24 md:py-36 bg-[#080A0F]">
+          <div className="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#22C3E6]">
+                Core Architecture
+              </p>
+              <h2 className="mt-5 text-[clamp(2.1rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#EDF1F5]">
+                Growth engineered as permanent capacity.
               </h2>
-              <p className="mt-3 text-sm text-zinc-400">
-                Architected growth systems that are measurable, repeatable, and
-                compounding—not short-term spikes.
+              <p className="mt-6 text-base leading-relaxed text-[#9AA6B6] max-w-md">
+                Most firms optimize isolated campaigns. We structure the
+                underlying brand, acquisition media, and autonomous operations as
+                one coherent system.
               </p>
             </div>
-            <div>
-              <h2 className="text-xs font-semibold text-zinc-300 uppercase tracking-[0.2em]">
-                Brand as Infrastructure
-              </h2>
-              <p className="mt-3 text-sm text-zinc-400">
-                We embed your brand into the way your business runs, not just
-                how it looks.
-              </p>
+
+            <div className="lg:col-span-7 divide-y divide-white/[0.08]">
+              {[
+                {
+                  num: "01",
+                  title: "Precision Growth",
+                  body: "Architected growth systems that are measurable, repeatable, and compounding—not short-term spikes.",
+                },
+                {
+                  num: "02",
+                  title: "Brand as Infrastructure",
+                  body: "We embed your brand into the way your business runs, not just how it looks.",
+                },
+                {
+                  num: "03",
+                  title: "YouTube Growth Lab",
+                  body: "Channels treated like engineered funnels: content, thumbnails, and retention tuned for scale.",
+                },
+                {
+                  num: "04",
+                  title: "AI Systems & Agents",
+                  body: "AI automations that replace manual workflows and guard the integrity of your growth model.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.num}
+                  className="py-8 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline"
+                >
+                  <span className="sm:col-span-2 font-mono text-xs text-[#E5944E] tracking-[0.18em]">
+                    {item.num}
+                  </span>
+                  <h3 className="sm:col-span-4 text-xl font-medium text-[#EDF1F5]">
+                    {item.title}
+                  </h3>
+                  <p className="sm:col-span-6 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
             </div>
-            <div>
-              <h2 className="text-xs font-semibold text-zinc-300 uppercase tracking-[0.2em]">
-                YouTube Growth Lab
-              </h2>
-              <p className="mt-3 text-sm text-zinc-400">
-                Channels treated like engineered funnels: content, thumbnails,
-                and retention tuned for scale.
+          </div>
+        </Section>
+
+        {/* SECTION 2: Brand & Growth Marketing — Editorial Photography Split */}
+        <Section className="py-24 md:py-36 bg-[#0E131B]">
+          <div className="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-5">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#E5944E]">
+                Brand &amp; Performance
               </p>
-            </div>
-            <div>
-              <h2 className="text-xs font-semibold text-zinc-300 uppercase tracking-[0.2em]">
-                AI Systems & Agents
+              <h2 className="mt-5 text-[clamp(2.1rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#EDF1F5]">
+                Strategic marketing built like infrastructure.
               </h2>
-              <p className="mt-3 text-sm text-zinc-400">
-                AI automations that replace manual workflows and guard the
-                integrity of your growth model.
+              <p className="mt-6 text-base leading-relaxed text-[#9AA6B6]">
+                We design offers, funnels, and media as a single operating
+                system—so every new campaign plugs into a structure that already
+                works.
+              </p>
+
+              <ul className="mt-10 space-y-4 text-sm sm:text-base text-[#EDF1F5]">
+                <li className="flex items-start gap-3">
+                  <span className="mt-2 h-px w-4 bg-[#22C3E6] shrink-0" />
+                  <span className="text-[#9AA6B6]">
+                    System-first brand and offer architecture
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="mt-2 h-px w-4 bg-[#22C3E6] shrink-0" />
+                  <span className="text-[#9AA6B6]">
+                    Performance funnels tuned for signal over noise
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="mt-2 h-px w-4 bg-[#22C3E6] shrink-0" />
+                  <span className="text-[#9AA6B6]">
+                    Analytics that decision-makers can trust
+                  </span>
+                </li>
+              </ul>
+
+              <div className="mt-10">
+                <Link
+                  href="/marketing"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#EDF1F5] hover:text-[#E5944E] transition-colors"
+                >
+                  <span>Explore marketing architecture</span>
+                  <ArrowIcon size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="relative aspect-[16/10] w-full overflow-hidden soft-elevation">
+                <Image
+                  src="/images/architecture-dusk.jpg"
+                  alt="Modern steel and glass architecture at dusk"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C7889]">
+                01 / Structural brand &amp; media engineering
               </p>
             </div>
           </div>
         </Section>
 
-        {/* SECTION 2: Brand & Growth Marketing */}
-        <Section className="border-t border-zinc-800/80">
-          <div className="max-w-6xl mx-auto px-6 py-20 lg:flex lg:items-center lg:gap-16">
-            <div className="flex-1">
-              <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.25em]">
-                Brand & Performance
-              </p>
-              <h2 className="mt-4 text-3xl sm:text-4xl font-semibold">
-                Strategic marketing built like infrastructure.
-              </h2>
-              <p className="mt-4 text-zinc-400 text-sm sm:text-base">
-                We design offers, funnels, and media as a single operating
-                system—so every new campaign plugs into a structure that already
-                works.
-              </p>
-              <ul className="mt-6 space-y-2 text-sm text-zinc-400">
-                <li>• System-first brand and offer architecture</li>
-                <li>• Performance funnels tuned for signal over noise</li>
-                <li>• Analytics that decision-makers can trust</li>
-              </ul>
-            </div>
-            <div className="mt-10 lg:mt-0 flex-1">
-              <div className="relative aspect-[16/10] rounded-3xl overflow-hidden border border-zinc-800/80 shadow-[0_30px_90px_rgba(15,23,42,0.9)]">
+        {/* SECTION 3: YouTube Growth — Reversed Photo + Open 2x2 Matrix */}
+        <Section className="py-24 md:py-36 bg-[#080A0F]">
+          <div className="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <div className="relative aspect-[16/10] w-full overflow-hidden soft-elevation">
                 <Image
-                  src="/business_growth.png"
-                  alt="Business Growth Chart"
+                  src="/images/studio-night.jpg"
+                  alt="Illuminated production studio interior at night"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#6C7889]">
+                02 / Studio retention &amp; distribution systems
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 order-1 lg:order-2">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#22C3E6]">
+                YouTube Growth
+              </p>
+              <h2 className="mt-5 text-[clamp(2.1rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#EDF1F5]">
+                Turn your channel into an acquisition engine.
+              </h2>
+              <p className="mt-6 text-base leading-relaxed text-[#9AA6B6]">
+                Frameworks for titles, thumbnails, storytelling, and
+                retention—customised for your market and business model.
+              </p>
+
+              <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+                <div className="pt-4 border-t border-white/[0.1]">
+                  <p className="font-mono text-[11px] text-[#6C7889] mb-2">
+                    01
+                  </p>
+                  <p className="text-base font-medium text-[#EDF1F5]">
+                    Channel audits &amp; design
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-white/[0.1]">
+                  <p className="font-mono text-[11px] text-[#6C7889] mb-2">
+                    02
+                  </p>
+                  <p className="text-base font-medium text-[#EDF1F5]">
+                    Thumbnail &amp; title testing systems
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-white/[0.1]">
+                  <p className="font-mono text-[11px] text-[#6C7889] mb-2">
+                    03
+                  </p>
+                  <p className="text-base font-medium text-[#EDF1F5]">
+                    Retention &amp; watch-time engineering
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-white/[0.1]">
+                  <p className="font-mono text-[11px] text-[#6C7889] mb-2">
+                    04
+                  </p>
+                  <p className="text-base font-medium text-[#EDF1F5]">
+                    Offer &amp; funnel integration
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-10">
+                <Link
+                  href="/youtube-growth"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#EDF1F5] hover:text-[#E5944E] transition-colors"
+                >
+                  <span>See creator results</span>
+                  <ArrowIcon size={15} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* SECTION 4: AI Systems — Subtle Architectural Grid Texture */}
+        <Section className="py-24 md:py-36 bg-[#0E131B] grid-texture">
+          <div className="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-6">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#E5944E]">
+                AI Systems
+              </p>
+              <h2 className="mt-5 text-[clamp(2.1rem,4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#EDF1F5]">
+                Operationalize growth with AI agents.
+              </h2>
+              <p className="mt-6 text-base leading-relaxed text-[#9AA6B6] max-w-lg">
+                Templates and full-stack automations that make your growth
+                playbook enforce itself across marketing, sales, and content.
+              </p>
+              <div className="mt-10">
+                <Link
+                  href="/automations"
+                  className="inline-flex items-center gap-3 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-7 py-3.5 text-sm font-medium hover:bg-[#F0A35E] transition-colors"
+                >
+                  <span>Deploy AI agents</span>
+                  <ArrowIcon size={16} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 divide-y divide-white/[0.08]">
+              <div className="pb-10">
+                <p className="font-mono text-xs text-[#22C3E6] uppercase tracking-[0.2em]">
+                  Agent 01 / Demand Governance
+                </p>
+                <h3 className="mt-3 text-2xl font-medium text-[#EDF1F5]">
+                  Lead qualification agent
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-[#9AA6B6]">
+                  Scores and routes inbound demand based on your criteria before
+                  it hits a calendar, stripping out manual triage.
+                </p>
+              </div>
+
+              <div className="pt-10">
+                <p className="font-mono text-xs text-[#22C3E6] uppercase tracking-[0.2em]">
+                  Agent 02 / Media Distribution
+                </p>
+                <h3 className="mt-3 text-2xl font-medium text-[#EDF1F5]">
+                  Content repurposing pipeline
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-[#9AA6B6]">
+                  Converts long-form content into channel-ready assets across
+                  platforms automatically while enforcing brand voice.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* SECTION 5: Methodology — Horizontal Editorial Index Rows (No Cards) */}
+        <Section className="py-24 md:py-36 bg-[#080A0F]">
+          <div className="max-w-[1280px] mx-auto px-6 md:px-12">
+            <div className="max-w-3xl mb-16 md:mb-20">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#22C3E6]">
+                Methodology
+              </p>
+              <h2 className="mt-5 text-[clamp(2.2rem,4.5vw,3.75rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#EDF1F5]">
+                Engineered for unprecedented growth.
+              </h2>
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#9AA6B6]">
+                At NIRAI, we don’t just run campaigns; we build automated,
+                data-driven ecosystems designed to scale—stripping away
+                guesswork in favor of predictive analytics, visual storytelling,
+                and AI systems.
+              </p>
+            </div>
+
+            <div className="divide-y divide-white/[0.08]">
+              {[
+                {
+                  phase: "Phase 01",
+                  title: "Deep-Dive Audit & Algorithmic Alignment",
+                  summary:
+                    "Before we execute, we analyze analytics, audience retention graphs, and conversion rates to expose exact friction points.",
+                  points: [
+                    "Metric Mapping: Non-negotiable KPIs tied directly to revenue goals.",
+                    "Audience Profiling: Data-backed demographic targeting across every funnel.",
+                    "Infrastructure Review: Tech stack preparation for seamless AI integration.",
+                  ],
+                },
+                {
+                  phase: "Phase 02",
+                  title: "AI-Powered Ecosystem Architecture",
+                  summary:
+                    "We build the engine—automating commerce operations, course delivery platforms, and lead-nurturing pipelines.",
+                  points: [
+                    "Automated Commerce & Courses: 24/7 AI-driven dropshipping and learning funnels.",
+                    "Prompt-Driven Workflows: Automated customer acquisition and lead nurturing.",
+                    "High-End Asset Creation: Cinematic brand visuals that command market authority.",
+                  ],
+                },
+                {
+                  phase: "Phase 03",
+                  title: "Omnichannel Domination",
+                  summary:
+                    "We deploy aggressive, algorithm-optimized distribution across YouTube and major social channels.",
+                  points: [
+                    "Viral Engineering: Data-backed hooks, tight pacing, and crisp visual storytelling.",
+                    "Platform-Specific Optimization: Content dynamically shaped for each algorithm.",
+                    "Community Cultivation: Converting raw reach into durable, high-intent audiences.",
+                  ],
+                },
+                {
+                  phase: "Phase 04",
+                  title: "Precision Scaling & Analytics Review",
+                  summary:
+                    "Launch is only the baseline. We monitor live signals continuously—scaling winners and cutting drag.",
+                  points: [
+                    "Real-Time Analytics: Transparent reporting focused on decision metrics.",
+                    "A/B Iteration: Continuous testing across thumbnails, copy, and funnel steps.",
+                    "Hyper-Scaling: Deploying targeted capital once winning unit economics lock in.",
+                  ],
+                },
+              ].map((row) => (
+                <div
+                  key={row.phase}
+                  className="py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+                >
+                  <div className="lg:col-span-2">
+                    <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#E5944E]">
+                      {row.phase}
+                    </span>
+                  </div>
+                  <div className="lg:col-span-4">
+                    <h3 className="text-2xl font-medium leading-snug text-[#EDF1F5]">
+                      {row.title}
+                    </h3>
+                    <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#9AA6B6]">
+                      {row.summary}
+                    </p>
+                  </div>
+                  <div className="lg:col-span-6 space-y-4">
+                    {row.points.map((pt) => {
+                      const [lead, ...rest] = pt.split(":");
+                      return (
+                        <p
+                          key={lead}
+                          className="text-sm sm:text-base leading-relaxed text-[#9AA6B6]"
+                        >
+                          <span className="font-medium text-[#EDF1F5]">
+                            {lead}:
+                          </span>
+                          {rest.join(":")}
+                        </p>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* SECTION 6: Metrics Baseline Strip */}
+        <Section className="py-24 md:py-32 bg-[#0E131B]">
+          <div className="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 sm:grid-cols-3 gap-12">
+            <div className="pt-6 border-t border-[#E5944E]/60">
+              <p className="text-[clamp(3rem,6vw,5rem)] font-medium leading-none tracking-[-0.03em] text-[#EDF1F5]">
+                50+
+              </p>
+              <p className="mt-4 text-sm sm:text-base text-[#9AA6B6]">
+                Channels and brands scaled
+              </p>
+            </div>
+            <div className="pt-6 border-t border-[#22C3E6]/60">
+              <p className="text-[clamp(3rem,6vw,5rem)] font-medium leading-none tracking-[-0.03em] text-[#EDF1F5]">
+                78%
+              </p>
+              <p className="mt-4 text-sm sm:text-base text-[#9AA6B6]">
+                Average lift in key metrics
+              </p>
+            </div>
+            <div className="pt-6 border-t border-white/25">
+              <p className="text-[clamp(3rem,6vw,5rem)] font-medium leading-none tracking-[-0.03em] text-[#EDF1F5]">
+                198
+              </p>
+              <p className="mt-4 text-sm sm:text-base text-[#9AA6B6]">
+                Automations deployed across clients
+              </p>
+            </div>
+          </div>
+        </Section>
+
+        {/* SECTION 7: Final Asymmetric CTA Band (Not Centered) */}
+        <Section className="py-24 md:py-36 bg-[#080A0F]">
+          <div className="max-w-[1280px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#E5944E]">
+                Next Step
+              </p>
+              <h2 className="mt-5 text-[clamp(2.25rem,4.8vw,4rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#EDF1F5]">
+                Ready to turn your brand into infrastructure?
+              </h2>
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#9AA6B6] max-w-xl">
+                We partner with teams who treat growth as an engineered
+                system—not a one-off experiment.
+              </p>
+
+              <div className="mt-10 flex flex-wrap items-center gap-8">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-3 rounded-[2px] bg-[#E5944E] text-[#080A0F] px-8 py-4 text-sm font-medium hover:bg-[#F0A35E] transition-colors"
+                >
+                  <span>Start a conversation</span>
+                  <ArrowIcon size={16} />
+                </Link>
+
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 text-sm font-normal text-[#9AA6B6] hover:text-[#EDF1F5] transition-colors"
+                >
+                  <span>Review services</span>
+                  <ArrowIcon size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/3] w-full overflow-hidden soft-elevation">
+                <Image
+                  src="/images/towers-slate.jpg"
+                  alt="Monolithic high-rise steel and glass architecture"
                   fill
                   className="object-cover"
                 />
@@ -171,236 +579,38 @@ export default function HomePage() {
             </div>
           </div>
         </Section>
-
-        {/* SECTION 3: YouTube Growth */}
-        <Section className="border-t border-zinc-800/80">
-          <div className="max-w-6xl mx-auto px-6 py-20">
-            <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.25em]">
-              YouTube Growth
-            </p>
-            <div className="mt-4 lg:flex lg:items-start lg:gap-16">
-              <div className="flex-1">
-                <h2 className="text-3xl sm:text-4xl font-semibold">
-                  Turn your channel into an acquisition engine.
-                </h2>
-                <p className="mt-4 text-zinc-400 text-sm sm:text-base">
-                  Frameworks for titles, thumbnails, storytelling, and
-                  retention—customised for your market and business model.
-                </p>
-              </div>
-              <div className="mt-8 lg:mt-0 flex-1 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-zinc-800/80 bg-black/40 p-4">
-                  <p className="text-sm text-zinc-200">Channel audits & design</p>
-                </div>
-                <div className="rounded-2xl border border-zinc-800/80 bg-black/40 p-4">
-                  <p className="text-sm text-zinc-200">
-                    Thumbnail & title testing systems
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-zinc-800/80 bg-black/40 p-4">
-                  <p className="text-sm text-zinc-200">
-                    Retention & watch-time engineering
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-zinc-800/80 bg-black/40 p-4">
-                  <p className="text-sm text-zinc-200">
-                    Offer & funnel integration
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Section>
-
-        {/* SECTION 4: AI Systems & Automations */}
-        <Section className="border-t border-zinc-800/80">
-          <div className="max-w-6xl mx-auto px-6 py-20">
-            <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.25em]">
-              AI Systems
-            </p>
-            <div className="mt-4 flex flex-col lg:flex-row lg:items-start lg:gap-16">
-              <div className="flex-1">
-                <h2 className="text-3xl sm:text-4xl font-semibold">
-                  Operationalize growth with AI agents.
-                </h2>
-                <p className="mt-4 text-zinc-400 text-sm sm:text-base">
-                  Templates and full-stack automations that make your growth
-                  playbook enforce itself across marketing, sales, and content.
-                </p>
-              </div>
-              <div className="mt-8 lg:mt-0 flex-1 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-zinc-800/80 bg-black/40 p-4">
-                  <p className="text-sm font-medium text-zinc-100">
-                    Lead qualification agent
-                  </p>
-                  <p className="mt-2 text-xs text-zinc-400">
-                    Scores and routes inbound demand based on your criteria
-                    before it hits a calendar.
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-zinc-800/80 bg-black/40 p-4">
-                  <p className="text-sm font-medium text-zinc-100">
-                    Content repurposing pipeline
-                  </p>
-                  <p className="mt-2 text-xs text-zinc-400">
-                    Converts long-form content into channel-ready assets across
-                    platforms automatically.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Section>
-
-        {/* SECTION 5: Methodology (How We Work) */}
-        <Section className="border-t border-zinc-800/80">
-          <div className="max-w-6xl mx-auto px-6 py-20">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-[0.25em]">
-                How We Work
-              </p>
-              <h2 className="mt-4 text-3xl sm:text-4xl font-semibold">
-                Our Methodology: Engineered for Unprecedented Growth
-              </h2>
-              <p className="mt-4 text-zinc-400 text-sm sm:text-base">
-                At NIRAI, we don’t just run campaigns; we build fully automated, data-driven ecosystems designed to scale. We treat your brand’s metrics with absolute precision, stripping away the guesswork and replacing it with predictive analytics, high-impact visual storytelling, and advanced AI systems.
-              </p>
-              <p className="mt-4 text-zinc-400 text-sm sm:text-base">
-                Here is exactly how we transform your brand’s architecture to dominate the digital landscape.
-              </p>
-            </div>
-
-            <div className="grid gap-8 md:grid-cols-2">
-              {/* Phase 1 */}
-              <div className="rounded-3xl border border-zinc-800/80 bg-black/40 p-8 shadow-sm transition hover:border-zinc-600/80">
-                <div className="text-xs font-semibold text-blue-400 uppercase tracking-widest mb-3">Phase 1</div>
-                <h3 className="text-xl font-medium text-white mb-4">Deep-Dive Audit & Algorithmic Alignment</h3>
-                <p className="text-sm text-zinc-400 mb-6">
-                  Before we execute, we analyze. We dissect your current analytics, audience retention graphs, and conversion rates to identify the exact friction points holding your brand back.
-                </p>
-                <ul className="space-y-4 text-sm text-zinc-300">
-                  <li><strong className="text-white">Metric Mapping:</strong> We establish clear, non-negotiable KPIs tailored to your revenue goals.</li>
-                  <li><strong className="text-white">Audience Profiling:</strong> We utilize data to map out your exact target demographic, ensuring every piece of content and every automated funnel hits with surgical precision.</li>
-                  <li><strong className="text-white">Infrastructure Review:</strong> We audit your existing tech stack to prepare for seamless AI integration.</li>
-                </ul>
-              </div>
-
-              {/* Phase 2 */}
-              <div className="rounded-3xl border border-zinc-800/80 bg-black/40 p-8 shadow-sm transition hover:border-zinc-600/80">
-                <div className="text-xs font-semibold text-sky-400 uppercase tracking-widest mb-3">Phase 2</div>
-                <h3 className="text-xl font-medium text-white mb-4">AI-Powered Ecosystem Architecture</h3>
-                <p className="text-sm text-zinc-400 mb-6">
-                  We build the engine. Whether launching high-converting dropshipping operations or packaging your expertise into premium AI courses, we automate the heavy lifting so you can focus on scaling.
-                </p>
-                <ul className="space-y-4 text-sm text-zinc-300">
-                  <li><strong className="text-white">Automated Commerce & Courses:</strong> We deploy sophisticated, AI-driven dropshipping funnels and course delivery platforms that operate flawlessly 24/7.</li>
-                  <li><strong className="text-white">Prompt-Driven Workflows:</strong> We integrate advanced prompt engineering into your marketing pipelines, automating customer acquisition and lead nurturing.</li>
-                  <li><strong className="text-white">High-End Asset Creation:</strong> We lay the groundwork for cinematic, visually striking brand assets that command attention and elevate your perceived market value.</li>
-                </ul>
-              </div>
-
-              {/* Phase 3 */}
-              <div className="rounded-3xl border border-zinc-800/80 bg-black/40 p-8 shadow-sm transition hover:border-zinc-600/80">
-                <div className="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-3">Phase 3</div>
-                <h3 className="text-xl font-medium text-white mb-4">Omnichannel Domination (YouTube & Social)</h3>
-                <p className="text-sm text-zinc-400 mb-6">
-                  Attention is the currency of the modern web, and we know exactly how to capture it. We deploy aggressive, algorithm-optimized growth strategies across YouTube and all major social platforms.
-                </p>
-                <ul className="space-y-4 text-sm text-zinc-300">
-                  <li><strong className="text-white">Viral Engineering:</strong> We leverage data-backed hooks, optimal scene pacing, and bold visual storytelling to maximize watch time and engagement.</li>
-                  <li><strong className="text-white">Platform-Specific Optimization:</strong> Content is dynamically tailored for each platform’s unique algorithm, ensuring maximum organic reach.</li>
-                  <li><strong className="text-white">Community Cultivation:</strong> We don't just chase views; we build loyal, high-converting communities around your brand.</li>
-                </ul>
-              </div>
-
-              {/* Phase 4 */}
-              <div className="rounded-3xl border border-zinc-800/80 bg-black/40 p-8 shadow-sm transition hover:border-zinc-600/80">
-                <div className="text-xs font-semibold text-purple-400 uppercase tracking-widest mb-3">Phase 4</div>
-                <h3 className="text-xl font-medium text-white mb-4">Precision Scaling & Analytics Review</h3>
-                <p className="text-sm text-zinc-400 mb-6">
-                  Launch is just the beginning. We ruthlessly monitor the data, scaling what works and instantly pivoting what doesn’t.
-                </p>
-                <ul className="space-y-4 text-sm text-zinc-300">
-                  <li><strong className="text-white">Real-Time Analytics Dashboarding:</strong> You get full, transparent access to the metrics that matter most.</li>
-                  <li><strong className="text-white">A/B Testing & Iteration:</strong> We constantly refine thumbnails, ad copy, and sales funnels using real-time market feedback.</li>
-                  <li><strong className="text-white">Hyper-Scaling:</strong> Once a winning formula is identified, we deploy highly targeted capital to multiply your ROI and exponentially accelerate your brand's growth.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="mt-16 text-center max-w-3xl mx-auto">
-              <p className="text-zinc-300 text-lg font-medium leading-relaxed">
-                Ready to bypass the traditional learning curve and automate your brand's evolution? <br className="hidden sm:block" />
-                Partner with NIRAI and let the data drive your next breakthrough.
-              </p>
-            </div>
-          </div>
-        </Section>
-
-        {/* SECTION 6: Metrics */}
-        <Section className="border-t border-zinc-800/80">
-          <div className="max-w-6xl mx-auto px-6 py-16 grid gap-8 sm:grid-cols-3">
-            <div>
-              <p className="text-3xl font-semibold">50+</p>
-              <p className="mt-1 text-sm text-zinc-400">
-                Channels and brands scaled
-              </p>
-            </div>
-            <div>
-              <p className="text-3xl font-semibold">78%</p>
-              <p className="mt-1 text-sm text-zinc-400">
-                Average lift in key metrics
-              </p>
-            </div>
-            <div>
-              <p className="text-3xl font-semibold">198</p>
-              <p className="mt-1 text-sm text-zinc-400">
-                Automations deployed across clients
-              </p>
-            </div>
-          </div>
-        </Section>
-
-        {/* SECTION 6: Final CTA */}
-        <Section className="border-t border-zinc-800/80">
-          <div className="max-w-4xl mx-auto px-6 py-20 text-center">
-            <h2 className="text-3xl sm:text-4xl font-semibold">
-              Ready to turn your brand into infrastructure?
-            </h2>
-            <p className="mt-4 text-zinc-400 text-sm sm:text-base">
-              We work with teams who treat growth as an engineered system—not a
-              one-off experiment.
-            </p>
-            <div className="mt-8 flex justify-center gap-4">
-              <Link href="/contact">
-                <motion.button
-                  whileHover={{
-                    scale: 1.03,
-                    boxShadow:
-                      "0 18px 45px rgba(59,130,246,0.45), 0 0 0 1px rgba(255,255,255,0.06)",
-                  }}
-                  whileTap={{ scale: 0.96, opacity: 0.8 }}
-                  className="rounded-full bg-white text-black px-6 py-3 text-sm font-medium shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                >
-                  Contact
-                </motion.button>
-              </Link>
-              <Link href="/services">
-                <motion.button
-                  whileHover={{
-                    scale: 1.03,
-                    backgroundColor: "rgba(15,23,42,0.9)",
-                  }}
-                  whileTap={{ scale: 0.96, opacity: 0.8 }}
-                  className="rounded-full border border-zinc-700/80 px-6 py-3 text-sm font-medium text-zinc-100 bg-zinc-950/40 backdrop-blur-sm hover:border-zinc-400 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                >
-                  Services
-                </motion.button>
-              </Link>
-            </div>
-          </div>
-        </Section>
       </div>
+
+      {/* FOOTER */}
+      <footer className="bg-[#080A0F] border-t border-white/[0.08] py-12">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-xs font-medium tracking-[0.3em] text-[#EDF1F5] uppercase">
+              NIRAI
+            </span>
+            <span className="font-mono text-[11px] text-[#6C7889]">
+              Elevate, Integrate and Authenticate
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-6 text-xs text-[#6C7889]">
+            <Link href="/about" className="hover:text-[#EDF1F5] transition-colors">
+              About
+            </Link>
+            <Link href="/clients" className="hover:text-[#EDF1F5] transition-colors">
+              Clients
+            </Link>
+            <Link href="/courses" className="hover:text-[#EDF1F5] transition-colors">
+              Courses
+            </Link>
+            <Link href="/books" className="hover:text-[#EDF1F5] transition-colors">
+              Books
+            </Link>
+            <Link href="/contact" className="hover:text-[#EDF1F5] transition-colors">
+              Contact
+            </Link>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
