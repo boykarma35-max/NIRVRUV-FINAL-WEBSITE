@@ -72,7 +72,7 @@ export default function DissectingLogo() {
         </motion.div>
 
         {/* The Dissecting Logo */}
-        <div className="relative w-[90vw] max-w-[1000px] aspect-[16/9] z-10 pointer-events-none shadow-[0_0_100px_rgba(0,0,0,0.5)]">
+        <div className="relative w-[min(88vw,70vh)] max-w-[720px] aspect-square z-10 pointer-events-none shadow-[0_0_100px_rgba(0,0,0,0.5)]">
           {pieces.map((_, i) => {
             const row = Math.floor(i / cols);
             const col = i % cols;
